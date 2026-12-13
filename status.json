@@ -3,9 +3,12 @@
   "source": "GDELT GKG 2.1",
   "from": "2026-12-12",
   "to": "2026-12-18",
-  "last_run_utc": "2026-12-13T16:38:44+00:00",
+  "last_run_utc": "2026-12-13T16:54:51+00:00",
+  "last_scheduled_utc": null,
+  "last_complete_day": "2026-12-12",
   "completed_days": 1,
   "pilot_finished": false,
+  "continuous": false,
   "expected_pairs": 8,
   "expected_files": 16,
   "retry_utc": null,
@@ -21,49 +24,174 @@
         "cis9_candidates": 3,
         "baseline": 17556,
         "cis9_baseline": 288
-      }
+      },
+      "missing_files": []
     },
     {
       "day": "2026-12-13",
       "state": "planned",
       "files": 0,
       "pairs": 0,
-      "summary": null
+      "summary": null,
+      "missing_files": [
+        "20261213003000.gkg.csv.zip",
+        "20261213003000.translation.gkg.csv.zip",
+        "20261213051500.gkg.csv.zip",
+        "20261213051500.translation.gkg.csv.zip",
+        "20261213101500.gkg.csv.zip",
+        "20261213101500.translation.gkg.csv.zip",
+        "20261213060000.gkg.csv.zip",
+        "20261213060000.translation.gkg.csv.zip",
+        "20261213173000.gkg.csv.zip",
+        "20261213173000.translation.gkg.csv.zip",
+        "20261213131500.gkg.csv.zip",
+        "20261213131500.translation.gkg.csv.zip",
+        "20261213191500.gkg.csv.zip",
+        "20261213191500.translation.gkg.csv.zip",
+        "20261213234500.gkg.csv.zip",
+        "20261213234500.translation.gkg.csv.zip"
+      ]
     },
     {
       "day": "2026-12-14",
       "state": "planned",
       "files": 0,
       "pairs": 0,
-      "summary": null
+      "summary": null,
+      "missing_files": [
+        "20261214044500.gkg.csv.zip",
+        "20261214044500.translation.gkg.csv.zip",
+        "20261214010000.gkg.csv.zip",
+        "20261214010000.translation.gkg.csv.zip",
+        "20261214100000.gkg.csv.zip",
+        "20261214100000.translation.gkg.csv.zip",
+        "20261214103000.gkg.csv.zip",
+        "20261214103000.translation.gkg.csv.zip",
+        "20261214173000.gkg.csv.zip",
+        "20261214173000.translation.gkg.csv.zip",
+        "20261214164500.gkg.csv.zip",
+        "20261214164500.translation.gkg.csv.zip",
+        "20261214193000.gkg.csv.zip",
+        "20261214193000.translation.gkg.csv.zip",
+        "20261214221500.gkg.csv.zip",
+        "20261214221500.translation.gkg.csv.zip"
+      ]
     },
     {
       "day": "2026-12-15",
       "state": "planned",
       "files": 0,
       "pairs": 0,
-      "summary": null
+      "summary": null,
+      "missing_files": [
+        "20261215040000.gkg.csv.zip",
+        "20261215040000.translation.gkg.csv.zip",
+        "20261215020000.gkg.csv.zip",
+        "20261215020000.translation.gkg.csv.zip",
+        "20261215100000.gkg.csv.zip",
+        "20261215100000.translation.gkg.csv.zip",
+        "20261215071500.gkg.csv.zip",
+        "20261215071500.translation.gkg.csv.zip",
+        "20261215133000.gkg.csv.zip",
+        "20261215133000.translation.gkg.csv.zip",
+        "20261215151500.gkg.csv.zip",
+        "20261215151500.translation.gkg.csv.zip",
+        "20261215201500.gkg.csv.zip",
+        "20261215201500.translation.gkg.csv.zip",
+        "20261215180000.gkg.csv.zip",
+        "20261215180000.translation.gkg.csv.zip"
+      ]
     },
     {
       "day": "2026-12-16",
       "state": "planned",
       "files": 0,
       "pairs": 0,
-      "summary": null
+      "summary": null,
+      "missing_files": [
+        "20261216011500.gkg.csv.zip",
+        "20261216011500.translation.gkg.csv.zip",
+        "20261216024500.gkg.csv.zip",
+        "20261216024500.translation.gkg.csv.zip",
+        "20261216060000.gkg.csv.zip",
+        "20261216060000.translation.gkg.csv.zip",
+        "20261216073000.gkg.csv.zip",
+        "20261216073000.translation.gkg.csv.zip",
+        "20261216161500.gkg.csv.zip",
+        "20261216161500.translation.gkg.csv.zip",
+        "20261216174500.gkg.csv.zip",
+        "20261216174500.translation.gkg.csv.zip",
+        "20261216190000.gkg.csv.zip",
+        "20261216190000.translation.gkg.csv.zip",
+        "20261216221500.gkg.csv.zip",
+        "20261216221500.translation.gkg.csv.zip"
+      ]
     },
     {
       "day": "2026-12-17",
       "state": "planned",
       "files": 0,
       "pairs": 0,
-      "summary": null
+      "summary": null,
+      "missing_files": [
+        "20261217021500.gkg.csv.zip",
+        "20261217021500.translation.gkg.csv.zip",
+        "20261217034500.gkg.csv.zip",
+        "20261217034500.translation.gkg.csv.zip",
+        "20261217064500.gkg.csv.zip",
+        "20261217064500.translation.gkg.csv.zip",
+        "20261217100000.gkg.csv.zip",
+        "20261217100000.translation.gkg.csv.zip",
+        "20261217140000.gkg.csv.zip",
+        "20261217140000.translation.gkg.csv.zip",
+        "20261217164500.gkg.csv.zip",
+        "20261217164500.translation.gkg.csv.zip",
+        "20261217203000.gkg.csv.zip",
+        "20261217203000.translation.gkg.csv.zip",
+        "20261217204500.gkg.csv.zip",
+        "20261217204500.translation.gkg.csv.zip"
+      ]
     },
     {
       "day": "2026-12-18",
       "state": "planned",
       "files": 0,
       "pairs": 0,
-      "summary": null
+      "summary": null,
+      "missing_files": [
+        "20261218054500.gkg.csv.zip",
+        "20261218054500.translation.gkg.csv.zip",
+        "20261218044500.gkg.csv.zip",
+        "20261218044500.translation.gkg.csv.zip",
+        "20261218081500.gkg.csv.zip",
+        "20261218081500.translation.gkg.csv.zip",
+        "20261218101500.gkg.csv.zip",
+        "20261218101500.translation.gkg.csv.zip",
+        "20261218133000.gkg.csv.zip",
+        "20261218133000.translation.gkg.csv.zip",
+        "20261218170000.gkg.csv.zip",
+        "20261218170000.translation.gkg.csv.zip",
+        "20261218191500.gkg.csv.zip",
+        "20261218191500.translation.gkg.csv.zip",
+        "20261218204500.gkg.csv.zip",
+        "20261218204500.translation.gkg.csv.zip"
+      ]
+    }
+  ],
+  "extra_days": [
+    {
+      "day": "2026-12-11",
+      "state": "complete",
+      "files": 16,
+      "pairs": 8,
+      "summary": {
+        "pairs": 8,
+        "candidates": 34,
+        "cis9_candidates": 3,
+        "baseline": 25963,
+        "cis9_baseline": 399
+      },
+      "missing_files": []
     }
   ]
 }
