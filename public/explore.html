@@ -1,0 +1,96 @@
+<div class="shell explore-head">
+  <p class="eyebrow">Сохранённая выборка GKG</p>
+  <h1>Исследовательский инструмент</h1>
+  <p class="lede">Сравнивайте темы и смотрите, из каких публикаций складывается ряд.</p>
+  <p class="small">{{PERIOD}} · {{CARDS}} карточки · {{SLOTS}} парных окон. <a href="report.html#method">Как собраны данные</a></p>
+  <p id="edition-mismatch" class="status show" hidden>Ссылка указывает на другой выпуск. Сейчас открыт <a href="about.html#cite">выпуск {{EDITION_ID}}</a>. <a id="previous-edition" hidden>Открыть архивный срез</a></p>
+  <!-- hosted-explore -->
+</div>
+<div class="shell explorer">
+  <noscript><p class="status show">Для интерактивного просмотра нужен JavaScript. <a href="report.html">Открыть отчёт</a> или <a href="downloads/GDELT_Extended_Evidence.zip">скачать данные</a>.</p></noscript>
+  <p id="app-status" class="status show" role="status">Загружаются данные исследования…</p>
+  <div id="app" class="explore-layout" hidden>
+    <aside class="filters" aria-labelledby="filters-title">
+      <div class="filter-head">
+        <h2 id="filters-title">Параметры</h2>
+        <button id="reset" class="text-button" type="button">Сбросить</button>
+      </div>
+      <form id="filters">
+        <label for="topic-search">Поиск по карточкам</label>
+        <input id="topic-search" type="search" placeholder="Например, Голодомор">
+        <p id="topic-search-note" class="small search-note" aria-live="polite"></p>
+        <label for="topic">Тема</label>
+        <select id="topic" name="topic"></select>
+        <label for="compare">Тема для сравнения</label>
+        <select id="compare" name="compare"></select>
+        <label for="country">Оценочная страна источника</label>
+        <select id="country" name="country"></select>
+        <p id="cis-filter-note" class="small" hidden><a href="report.html#cis-results">Состав группы СНГ и результаты</a></p>
+        <label for="metric">Показатель</label>
+        <select id="metric" name="metric">
+          <option value="count">Число публикаций</option>
+          <option value="share">Доля публикаций</option>
+          <option value="tone">Средняя тональность</option>
+        </select>
+        <label for="window">Интервал</label>
+        <select id="window" name="window"></select>
+        <fieldset id="grain">
+          <legend>Шаг ряда</legend>
+          <div class="segmented">
+            <label><input name="grain" value="day" type="radio">По дням</label>
+            <label><input name="grain" value="week" type="radio">По неделям</label>
+          </div>
+        </fieldset>
+      </form>
+      <p class="small filter-foot">Страна оценивается по домену издания. Страна упоминания видна на карте.</p>
+    </aside>
+    <div class="explore-results">
+      <section class="panel" aria-labelledby="series-title">
+        <div class="panel-top">
+          <div><p class="eyebrow">Временной ряд</p><h2 id="series-title">Публикации по периоду</h2></div>
+          <div class="actions compact">
+            <button type="button" class="button secondary small-button" id="share-view">Ссылка на срез</button>
+            <button type="button" class="button secondary small-button" id="download-series">CSV</button>
+          </div>
+        </div>
+        <p id="link-status" class="small" role="status"></p>
+        <div id="totals" class="series-totals"></div>
+        <p id="metric-note" class="small"></p>
+        <p id="window-note" class="small"></p>
+        <p id="chart-empty" class="status" hidden></p>
+        <div id="chart-wrap" class="chart-wrap">
+          <canvas id="chart" role="img" aria-labelledby="series-title" aria-describedby="metric-note window-note"></canvas>
+          <div id="chart-tip" class="chart-tip" hidden></div>
+        </div>
+        <div id="legend" class="legend"></div>
+        <details class="details">
+          <summary>Таблица значений</summary>
+          <div id="series-table"></div>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="articles-title">
+        <div class="panel-top">
+          <div><p class="eyebrow">Состав выборки</p><h2 id="articles-title">Публикации основной темы</h2></div>
+          <button type="button" class="button secondary small-button" id="download-articles">CSV публикаций</button>
+        </div>
+        <p id="articles-intro" class="small"></p>
+        <label for="article-search">Найти заголовок или издание</label>
+        <input id="article-search" type="search" placeholder="Введите название">
+        <p id="article-status" class="small" role="status"></p>
+        <div id="article-table"></div>
+        <button id="show-more" class="button secondary small-button" type="button" hidden>Показать ещё</button>
+      </section>
+      <details id="map-panel" class="panel details map-panel">
+        <summary>Карта упомянутых мест</summary>
+        <p class="small">Точки привязаны к публикациям основной темы и выбранной страны источника. Выберите место, чтобы отфильтровать список публикаций.</p>
+        <p id="map-status" class="small" role="status"></p>
+        <div class="map-frame"><canvas id="map" role="img" aria-label="Закодированные в GKG географические упоминания"></canvas></div>
+        <div id="places"></div>
+        <div id="all-places" hidden>
+          <label for="place-select">Все места в срезе</label>
+          <select id="place-select"></select>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>

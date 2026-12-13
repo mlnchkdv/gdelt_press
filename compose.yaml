@@ -1,0 +1,49 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      GDELT_PUBLIC_ORIGIN: "https://${GDELT_HOST:?set GDELT_HOST}"
+      GDELT_ACCESS_KEY: "${GDELT_ACCESS_KEY:?set GDELT_ACCESS_KEY}"
+      GDELT_REQUEST_INTERVAL: "${GDELT_REQUEST_INTERVAL:-10}"
+      GDELT_HOURLY_LIMIT: "${GDELT_HOURLY_LIMIT:-40}"
+      GDELT_DAILY_LIMIT: "${GDELT_DAILY_LIMIT:-240}"
+      GDELT_ARCHIVES_DIR: /archives
+    volumes:
+      - research-data:/data
+      - "${GDELT_ARCHIVES_HOST_DIR:-./data/extended/archives}:/archives:ro"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import http.client, os, sys, urllib.parse;
+          c = http.client.HTTPConnection('127.0.0.1', 8080, timeout=3);
+          c.request('GET', '/healthz', headers={'Host': urllib.parse.urlsplit(os.environ['GDELT_PUBLIC_ORIGIN']).netloc});
+          sys.exit(c.getresponse().status != 200)
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      GDELT_HOST: "${GDELT_HOST:?set GDELT_HOST}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - "${GDELT_EDITIONS_HOST_DIR:-./dist/public-hosting/editions}:/srv/editions:ro"
+      - tls-data:/data
+      - tls-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  research-data:
+  tls-data:
+  tls-config:

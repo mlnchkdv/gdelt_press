@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Историческая память в медиа</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Перейти к исследованию</a>
+  <header class="masthead">
+    <div><h1>Историческая память в медиа</h1><p>Новые запросы и сохранённые выборки GDELT</p></div>
+    <a class="text-link" href="gdelt_queries.md">Каталог Markdown</a>
+    <!-- hosted-masthead -->
+  </header>
+  <div class="layout">
+    <aside aria-labelledby="topics-label" class="sidebar">
+      <h2 id="topics-label">Темы</h2>
+      <label for="topic-search" class="visually-hidden">Поиск по каталогу</label>
+      <input id="topic-search" type="search" placeholder="Название, псевдоним или страна">
+      <div class="browse-actions">
+        <button id="open-all" type="button" class="quiet">Развернуть</button>
+        <button id="close-all" type="button" class="quiet">Свернуть</button>
+      </div>
+      <nav id="topics" aria-label="Разделы каталога"></nav>
+    </aside>
+    <main id="workspace">
+      <p id="connection" class="notice" role="status" hidden></p>
+      <!-- hosted-limits -->
+      <section class="panel" aria-labelledby="selection-title">
+        <div class="panel-heading"><h2 id="selection-title">Параметры исследования</h2><button class="quiet" id="copy-config" type="button">Ссылка на настройки</button></div>
+        <div id="selection"></div>
+        <form id="collection-form">
+          <label>Источник поиска<select name="source"><option value="doc">GDELT DOC API</option><option value="archive">Архивы GKG</option></select></label>
+          <div class="fields">
+            <label>Начало (UTC)<input type="date" name="start" required></label>
+            <label>Конец включительно (UTC)<input type="date" name="end" required></label>
+            <label data-doc-only>Вариант поиска<select id="profile" name="profile"></select></label>
+            <label data-doc-only>Язык оригинала<select name="language"><option value="">Любой язык</option><option value="eng">Английский</option><option value="rus">Русский</option><option value="ukr">Украинский</option><option value="pol">Польский</option><option value="fra">Французский</option><option value="deu">Немецкий</option><option value="tur">Турецкий</option><option value="kaz">Казахский</option><option value="hye">Армянский</option><option value="axe">Азербайджанский</option><option value="kat">Грузинский</option><option value="hin">Хинди</option></select></label>
+          </div>
+          <details class="settings" data-doc-only>
+            <summary>Страны, режимы и лимиты</summary>
+            <fieldset><legend>Страна источника</legend><p class="hint">Пустой выбор оставляет все страны. Страновые предустановки указаны в карточках.</p><div id="countries" class="checkboxes"></div></fieldset>
+            <fieldset><legend>Режимы DOC API</legend><div class="checkboxes">
+              <label><input type="checkbox" name="modes" value="ArtList" checked> Публикации</label>
+              <label><input type="checkbox" name="modes" value="TimelineVolRaw" checked> Количество и глобальная доля</label>
+              <label><input type="checkbox" name="modes" value="TimelineSourceCountry"> Ряд по странам</label>
+              <label><input type="checkbox" name="modes" value="TimelineTone"> Тональность</label>
+            </div></fieldset>
+            <div class="fields">
+              <label>Порядок статей<select name="sort"><option value="DateAsc">Сначала ранние</option><option value="DateDesc">Сначала поздние</option><option value="HybridRel">По релевантности</option></select></label>
+              <label>Лимит записей за запрос<input type="number" name="maxrecords" min="1" max="250" value="250"></label>
+              <label>Бюджет запросов ArtList на тему<input type="number" name="request_budget" min="1" max="120" value="12"></label>
+              <label>Мин. интервал, минут<input type="number" name="min_minutes" min="60" max="1440" value="60"></label>
+            </div>
+            <label>Пользовательский запрос для одной темы<input name="query" maxlength="450" placeholder="Оставьте пустым для запроса из реестра"></label>
+          </details>
+          <div class="actions"><button id="collect" type="submit">Запустить сбор DOC</button><span class="hint" id="request-info"></span></div>
+          <p id="form-message" role="status" class="hint"></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="runs-title">
+        <div class="panel-heading"><h2 id="runs-title">Сохранённые запуски</h2><button class="quiet" id="reload" type="button">Обновить</button></div>
+        <label for="run-picker" class="visually-hidden">Выбрать запуск</label>
+        <select id="run-picker"></select>
+        <div id="run-overview" aria-live="polite"></div>
+      </section>
+      <div id="result" hidden>
+        <section class="panel" aria-labelledby="chart-title">
+          <div class="panel-heading"><h2 id="chart-title">Динамика публикаций</h2><div class="actions"><button class="quiet" id="svg-export" type="button">SVG</button><button class="quiet" id="png-export" type="button">PNG</button></div></div>
+          <div class="fields">
+            <label>Показатель<select id="metric"></select></label>
+            <label id="chart-topic-label">Тема ряда<select id="chart-topic"></select></label>
+              <label id="chart-country-label" hidden>Страна или группа<select id="chart-country"></select></label>
+            <label>Сглаживание в шагах<select id="smooth"><option value="1">Исходный ряд</option><option value="7">7</option><option value="14">14</option><option value="30">30</option></select></label>
+          </div>
+          <p id="metric-note" class="hint"></p>
+          <div id="chart" class="figure"></div><p id="chart-info" class="hint" aria-live="polite"></p>
+          <details class="settings"><summary>Значения ряда</summary><div id="values"></div></details>
+        </section>
+        <section class="panel" aria-labelledby="map-title">
+          <div class="panel-heading"><h2 id="map-title">Географические упоминания</h2><button class="quiet" type="button" id="attach-geo" hidden>Обновить по локальным архивам</button></div>
+          <p id="map-note" class="hint" aria-live="polite"></p>
+          <div id="map" class="figure"></div><div id="places"></div>
+        </section>
+        <section class="panel" aria-labelledby="corpus-title">
+          <div class="panel-heading"><h2 id="corpus-title">Публикации</h2><button class="quiet" id="clear-drill" type="button" hidden>Снять фильтр графика или карты</button></div>
+          <div class="fields">
+            <label>Найти в выборке<input type="search" id="article-search" placeholder="Заголовок или издание"></label>
+            <label>Страна источника<select id="article-country"></select></label>
+            <label>Язык оригинала<select id="article-language"></select></label>
+          </div>
+          <p class="hint" id="article-count"></p>
+          <div id="articles"></div><button id="more" class="quiet" type="button" hidden>Показать ещё</button>
+          <details class="settings"><summary>Ручная проверка и контрольные URL</summary>
+            <p class="hint">В таблице публикаций выберите запись для разметки. Контрольные URL вводятся по одному на строку.</p>
+            <textarea id="known-urls" aria-label="Контрольные URL" rows="3"></textarea>
+            <button type="button" id="check-known" class="quiet">Проверить присутствие в корпусе</button>
+            <p id="known-answer" class="hint" aria-live="polite"></p>
+          </details>
+        </section>
+        <section class="panel" aria-labelledby="coverage-title"><h2 id="coverage-title">Журнал и границы выгрузки</h2><div id="coverage"></div></section>
+      </div>
+    </main>
+  </div>
+  <dialog id="coding-dialog"><form id="coding-form">
+    <h2>Разметка публикации</h2><p id="coding-title"></p>
+    <label>Код разметчика<input name="coder" maxlength="80" required></label>
+    <label>Оценка<select name="verdict"><option value="memory">Историческая память</option><option value="mention_only">Упоминание темы</option><option value="irrelevant">Нерелевантно</option><option value="uncertain">Нужна проверка</option><option value="unavailable">Страница недоступна</option></select></label>
+    <label>Рамка<input name="frame" maxlength="200"></label><label>Примечание<textarea name="note" maxlength="2000" rows="3"></textarea></label>
+    <p id="coding-message" role="status"></p><div class="actions"><button type="submit">Сохранить</button><button type="button" id="coding-close" class="quiet">Закрыть</button></div>
+  </form></dialog>
+  <noscript><p>Для интерактивного интерфейса нужен JavaScript. <a href="gdelt_queries.md">Открыть текстовый каталог</a></p></noscript>
+  <script type="application/json" id="catalog">%%CATALOG%%</script>
+  <script src="web/app.js" defer></script>
+</body>
+</html>

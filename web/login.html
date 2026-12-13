@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в исследовательский инструмент · GDELT</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <main class="shell explore-head">
+    <p class="eyebrow">Историческая память в медиа</p>
+    <h1>Новый запрос GDELT</h1>
+    <p class="lede">Войдите с ключом рабочей группы, чтобы запускать сбор и просматривать результаты.</p>
+    <form method="post" class="login-form filters">
+      <label for="key">Ключ доступа</label>
+      <input id="key" name="key" type="password" maxlength="128" autocomplete="current-password" required>
+      <p role="status"><!-- login-error --></p>
+      <button class="button primary" type="submit">Войти</button>
+    </form>
+    <p><a href="/explore.html">Открыть архивную выборку</a> · <a href="/report.html">Читать отчёт</a></p>
+  </main>
+</body>
+</html>

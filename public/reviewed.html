@@ -1,0 +1,47 @@
+<div class="shell explore-head">
+  <h1>Подтверждённые тексты</h1>
+  <p class="lede">Публикации по исторической памяти в странах СНГ без России. Для каждой доступны оригинал и основание решения.</p>
+  <p class="small">{{PERIOD}} · <a href="report.html#cis-memory-search">Методика полнотекстовой проверки</a></p>
+  <p id="edition-mismatch" class="status show" hidden>Ссылка указывает на другой выпуск. Сейчас открыт <a href="about.html#cite">выпуск {{EDITION_ID}}</a>. <a id="previous-edition" hidden>Открыть архивный срез</a></p>
+</div>
+<div class="shell explorer">
+  <p id="review-status" class="status show" role="status">Загружается разметка…</p>
+  <noscript><p>Разметка доступна в <a href="report.html#cis-fulltext">отчёте</a>.</p></noscript>
+  <div id="review-layout" class="explore-layout" hidden>
+    <aside class="filters" aria-labelledby="review-filters-title">
+      <div class="filter-head">
+        <h2 id="review-filters-title">Фильтры</h2>
+        <button id="review-reset" type="button" class="text-button">Сбросить</button>
+      </div>
+      <form id="review-filters">
+        <label for="review-query">Поиск в разметке</label>
+        <input id="review-query" name="q" type="search" placeholder="Название или основание">
+        <label for="review-source">Страна источника по GDELT</label>
+        <select id="review-source" name="source"></select>
+        <label for="review-place">Страна памятной практики</label>
+        <select id="review-place" name="place"></select>
+        <label for="review-topic">Памятная практика</label>
+        <select id="review-topic" name="topic"></select>
+        <label for="review-decision">Решение разметчика</label>
+        <select id="review-decision" name="decision"></select>
+        <label for="review-scope">Этап отбора</label>
+        <select id="review-scope" name="scope"></select>
+        <label for="review-from">Опубликовано с</label>
+        <input id="review-from" name="from" type="date">
+        <label for="review-through">Опубликовано по</label>
+        <input id="review-through" name="through" type="date">
+      </form>
+    </aside>
+    <section class="panel" aria-labelledby="review-results-title">
+      <div class="panel-top">
+        <div><h2 id="review-results-title">Публикации</h2><p id="review-count" class="small" role="status"></p></div>
+        <div class="actions compact">
+          <button class="button secondary small-button" type="button" id="review-link">Ссылка на срез</button>
+          <button class="button secondary small-button" type="button" id="review-download">Скачать срез CSV</button>
+        </div>
+      </div>
+      <p class="small" id="review-link-status" role="status"></p>
+      <ol class="finding-list" id="review-items"></ol>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,2023 @@
+{
+  "version": "2026.12.10.1",
+  "countries": {
+    "AJ": "Азербайджан",
+    "AM": "Армения",
+    "BO": "Беларусь",
+    "BU": "Болгария",
+    "EN": "Эстония",
+    "FI": "Финляндия",
+    "FR": "Франция",
+    "GG": "Грузия",
+    "IN": "Индия",
+    "KG": "Кыргызстан",
+    "KZ": "Казахстан",
+    "LG": "Латвия",
+    "LH": "Литва",
+    "MD": "Молдова",
+    "PL": "Польша",
+    "RO": "Румыния",
+    "RS": "Россия",
+    "TI": "Таджикистан",
+    "TU": "Турция",
+    "TX": "Туркменистан",
+    "UK": "Великобритания",
+    "UP": "Украина",
+    "UZ": "Узбекистан"
+  },
+  "topics": [
+    {
+      "id": "i-01",
+      "entity": "i-01",
+      "section": 1,
+      "title": "Пётр I",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "LG",
+        "EN",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Peter the Great",
+        "mentions": "(\"Peter the Great\" OR \"Peter I of Russia\")",
+        "memory": "(\"Peter the Great\" OR \"Peter I of Russia\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Peter the Great",
+        "Peter I of Russia",
+        "Пётр I",
+        "Петр I",
+        "Пётр Великий",
+        "Петр Великий"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-02",
+      "entity": "i-02",
+      "section": 1,
+      "title": "Екатерина II",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "MD",
+        "GG",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Catherine the Great",
+        "mentions": "Catherine the Great",
+        "memory": "Catherine the Great (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Catherine the Great"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-03",
+      "entity": "i-03",
+      "section": 1,
+      "title": "Александр Суворов",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "MD"
+      ],
+      "queries": {
+        "legacy": "Alexander Suvorov",
+        "mentions": "Alexander Suvorov",
+        "memory": "Alexander Suvorov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Alexander Suvorov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-04",
+      "entity": "i-04",
+      "section": 1,
+      "title": "Александр Пушкин",
+      "historical_period": null,
+      "countries": [
+        "LG",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Alexander Pushkin",
+        "mentions": "Alexander Pushkin",
+        "memory": "Alexander Pushkin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Alexander Pushkin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-05",
+      "entity": "i-05",
+      "section": 1,
+      "title": "Владимир Ленин",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "LG",
+        "LH",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Vladimir Lenin",
+        "mentions": "Vladimir Lenin",
+        "memory": "Vladimir Lenin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Vladimir Lenin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-06",
+      "entity": "i-06",
+      "section": 1,
+      "title": "Иосиф Сталин",
+      "historical_period": null,
+      "countries": [
+        "GG",
+        "UP",
+        "KZ",
+        "LG"
+      ],
+      "queries": {
+        "legacy": "Joseph Stalin",
+        "mentions": "Joseph Stalin",
+        "memory": "Joseph Stalin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Joseph Stalin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-07",
+      "entity": "i-07",
+      "section": 1,
+      "title": "Феликс Дзержинский",
+      "historical_period": null,
+      "countries": [
+        "PL",
+        "UP",
+        "LH"
+      ],
+      "queries": {
+        "legacy": "Felix Dzerzhinsky",
+        "mentions": "Felix Dzerzhinsky",
+        "memory": "Felix Dzerzhinsky (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Felix Dzerzhinsky"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-08",
+      "entity": "i-08",
+      "section": 1,
+      "title": "Николай II",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "EN",
+        "LG",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "Nicholas II Russia",
+        "mentions": "Nicholas II Russia",
+        "memory": "Nicholas II Russia (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Nicholas II Russia"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-09",
+      "entity": "i-09",
+      "section": 1,
+      "title": "Георгий Жуков",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "LG",
+        "EN",
+        "LH"
+      ],
+      "queries": {
+        "legacy": "Georgy Zhukov",
+        "mentions": "(\"Georgy Zhukov\" OR \"Georgi Zhukov\" OR \"Marshal Zhukov\")",
+        "memory": "(\"Georgy Zhukov\" OR \"Georgi Zhukov\" OR \"Marshal Zhukov\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Georgy Zhukov",
+        "Georgi Zhukov",
+        "Marshal Zhukov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-10",
+      "entity": "i-10",
+      "section": 1,
+      "title": "Сергей Киров",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Sergei Kirov",
+        "mentions": "Sergei Kirov",
+        "memory": "Sergei Kirov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Sergei Kirov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-11",
+      "entity": "i-11",
+      "section": 1,
+      "title": "Михаил Калинин",
+      "historical_period": null,
+      "countries": [
+        "LG",
+        "LH",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Mikhail Kalinin",
+        "mentions": "Mikhail Kalinin",
+        "memory": "Mikhail Kalinin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Mikhail Kalinin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-12",
+      "entity": "i-12",
+      "section": 1,
+      "title": "Иван Грозный",
+      "historical_period": null,
+      "countries": [
+        "LH",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "Ivan the Terrible",
+        "mentions": "Ivan the Terrible",
+        "memory": "Ivan the Terrible (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Ivan the Terrible"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-13",
+      "entity": "i-13",
+      "section": 1,
+      "title": "Юрий Долгорукий",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "BO"
+      ],
+      "queries": {
+        "legacy": "Yuri Dolgorukiy",
+        "mentions": "Yuri Dolgorukiy",
+        "memory": "Yuri Dolgorukiy (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Yuri Dolgorukiy"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-14",
+      "entity": "i-14",
+      "section": 1,
+      "title": "Владимир Мономах",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "BO"
+      ],
+      "queries": {
+        "legacy": "Vladimir Monomakh",
+        "mentions": "Vladimir Monomakh",
+        "memory": "Vladimir Monomakh (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Vladimir Monomakh"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-15",
+      "entity": "i-15",
+      "section": 1,
+      "title": "Дмитрий Донской",
+      "historical_period": null,
+      "countries": [
+        "LH",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Dmitry Donskoy",
+        "mentions": "(\"Dmitry Donskoy\" OR \"Dmitri Donskoi\")",
+        "memory": "(\"Dmitry Donskoy\" OR \"Dmitri Donskoi\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Dmitry Donskoy",
+        "Dmitri Donskoi"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-16",
+      "entity": "i-16",
+      "section": 1,
+      "title": "Борис Гребенщиков",
+      "historical_period": null,
+      "countries": [
+        "MD",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Boris Grebenshchikov",
+        "mentions": "Boris Grebenshchikov",
+        "memory": "Boris Grebenshchikov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Boris Grebenshchikov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-17",
+      "entity": "i-17",
+      "section": 1,
+      "title": "Анна Иоанновна",
+      "historical_period": null,
+      "countries": [
+        "PL",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Anna Ioannovna Russia",
+        "mentions": "Anna Ioannovna Russia",
+        "memory": "Anna Ioannovna Russia (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Anna Ioannovna Russia"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-18",
+      "entity": "i-18",
+      "section": 1,
+      "title": "Пётр Чайковский",
+      "historical_period": null,
+      "countries": [
+        "GG",
+        "LG"
+      ],
+      "queries": {
+        "legacy": "Tchaikovsky",
+        "mentions": "Tchaikovsky",
+        "memory": "Tchaikovsky (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Tchaikovsky"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-19",
+      "entity": "i-19",
+      "section": 1,
+      "title": "Кирилл и Мефодий",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "BU"
+      ],
+      "queries": {
+        "legacy": "Cyril and Methodius",
+        "mentions": "Cyril and Methodius",
+        "memory": "Cyril and Methodius (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Cyril and Methodius"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-20",
+      "entity": "i-20",
+      "section": 1,
+      "title": "Фёдор Шаляпин",
+      "historical_period": null,
+      "countries": [
+        "LG",
+        "LH"
+      ],
+      "queries": {
+        "legacy": "Feodor Chaliapin",
+        "mentions": "Feodor Chaliapin",
+        "memory": "Feodor Chaliapin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Feodor Chaliapin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-21",
+      "entity": "i-21",
+      "section": 1,
+      "title": "Александр Невский",
+      "historical_period": null,
+      "countries": [
+        "LG",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Alexander Nevsky",
+        "mentions": "Alexander Nevsky",
+        "memory": "Alexander Nevsky (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Alexander Nevsky"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-22",
+      "entity": "i-22",
+      "section": 1,
+      "title": "Лев Толстой",
+      "historical_period": null,
+      "countries": [
+        "PL",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Leo Tolstoy",
+        "mentions": "Leo Tolstoy",
+        "memory": "Leo Tolstoy (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Leo Tolstoy"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-23",
+      "entity": "i-23",
+      "section": 1,
+      "title": "Патриарх Фотий",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "GG"
+      ],
+      "queries": {
+        "legacy": "Patriarch Photius",
+        "mentions": "Patriarch Photius",
+        "memory": "Patriarch Photius (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Patriarch Photius"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-24",
+      "entity": "i-24",
+      "section": 1,
+      "title": "Евдокия Лопухина",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Eudoxia Lopukhina",
+        "mentions": "Eudoxia Lopukhina",
+        "memory": "Eudoxia Lopukhina (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Eudoxia Lopukhina"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "i-25",
+      "entity": "i-25",
+      "section": 1,
+      "title": "Адольф Гитлер",
+      "historical_period": null,
+      "countries": [],
+      "queries": {
+        "legacy": "Adolf Hitler",
+        "mentions": "Adolf Hitler",
+        "memory": "Adolf Hitler (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Adolf Hitler"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-01",
+      "entity": "i-06",
+      "section": 2,
+      "title": "Иосиф Сталин (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "GG",
+        "UP",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Joseph Stalin",
+        "mentions": "Joseph Stalin",
+        "memory": "Joseph Stalin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Joseph Stalin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-02",
+      "entity": "i-09",
+      "section": 2,
+      "title": "Георгий Жуков (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Georgy Zhukov",
+        "mentions": "(\"Georgy Zhukov\" OR \"Georgi Zhukov\" OR \"Marshal Zhukov\")",
+        "memory": "(\"Georgy Zhukov\" OR \"Georgi Zhukov\" OR \"Marshal Zhukov\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Georgy Zhukov",
+        "Georgi Zhukov",
+        "Marshal Zhukov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-03",
+      "entity": "ii-03",
+      "section": 2,
+      "title": "Лев Троцкий",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Leon Trotsky",
+        "mentions": "Leon Trotsky",
+        "memory": "Leon Trotsky (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Leon Trotsky"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-04",
+      "entity": "i-05",
+      "section": 2,
+      "title": "Владимир Ленин (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "LH",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Vladimir Lenin",
+        "mentions": "Vladimir Lenin",
+        "memory": "Vladimir Lenin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Vladimir Lenin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-05",
+      "entity": "i-08",
+      "section": 2,
+      "title": "Николай II (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "Tsar Nicholas II",
+        "mentions": "Nicholas II Russia",
+        "memory": "Nicholas II Russia (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Nicholas II Russia"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-06",
+      "entity": "i-03",
+      "section": 2,
+      "title": "Александр Суворов (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Alexander Suvorov",
+        "mentions": "Alexander Suvorov",
+        "memory": "Alexander Suvorov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Alexander Suvorov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-07",
+      "entity": "i-02",
+      "section": 2,
+      "title": "Екатерина II (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "Catherine the Great",
+        "mentions": "Catherine the Great",
+        "memory": "Catherine the Great (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Catherine the Great"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-08",
+      "entity": "i-01",
+      "section": 2,
+      "title": "Пётр I (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Peter the Great",
+        "mentions": "(\"Peter the Great\" OR \"Peter I of Russia\")",
+        "memory": "(\"Peter the Great\" OR \"Peter I of Russia\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Peter the Great",
+        "Peter I of Russia",
+        "Пётр I",
+        "Петр I",
+        "Пётр Великий",
+        "Петр Великий"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-09",
+      "entity": "ii-09",
+      "section": 2,
+      "title": "Тимур (Тамерлан)",
+      "historical_period": null,
+      "countries": [
+        "UZ",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Tamerlane Timur",
+        "mentions": "(Tamerlane OR \"Timur the Lame\" OR \"Amir Timur\")",
+        "memory": "(Tamerlane OR \"Timur the Lame\" OR \"Amir Timur\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Tamerlane",
+        "Timur the Lame",
+        "Amir Timur"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-10",
+      "entity": "ii-10",
+      "section": 2,
+      "title": "Нурсултан Назарбаев",
+      "historical_period": null,
+      "countries": [
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Nursultan Nazarbayev",
+        "mentions": "Nursultan Nazarbayev",
+        "memory": "Nursultan Nazarbayev (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Nursultan Nazarbayev"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-11",
+      "entity": "ii-11",
+      "section": 2,
+      "title": "Ислам Каримов",
+      "historical_period": null,
+      "countries": [
+        "UZ"
+      ],
+      "queries": {
+        "legacy": "Islam Karimov",
+        "mentions": "Islam Karimov",
+        "memory": "Islam Karimov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Islam Karimov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-12",
+      "entity": "ii-12",
+      "section": 2,
+      "title": "Шах Исмаил I",
+      "historical_period": null,
+      "countries": [
+        "AJ"
+      ],
+      "queries": {
+        "legacy": "Shah Ismail I Safavid",
+        "mentions": "Shah Ismail I Safavid",
+        "memory": "Shah Ismail I Safavid (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Shah Ismail I Safavid"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-13",
+      "entity": "ii-13",
+      "section": 2,
+      "title": "Михаил Горбачёв",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Mikhail Gorbachev",
+        "mentions": "Mikhail Gorbachev",
+        "memory": "Mikhail Gorbachev (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Mikhail Gorbachev"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-14",
+      "entity": "ii-14",
+      "section": 2,
+      "title": "Жанна д Арк",
+      "historical_period": null,
+      "countries": [
+        "FR",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Joan of Arc",
+        "mentions": "Joan of Arc",
+        "memory": "Joan of Arc (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Joan of Arc"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-15",
+      "entity": "i-11",
+      "section": 2,
+      "title": "Михаил Калинин (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Mikhail Kalinin Soviet",
+        "mentions": "Mikhail Kalinin",
+        "memory": "Mikhail Kalinin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Mikhail Kalinin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-16",
+      "entity": "ii-16",
+      "section": 2,
+      "title": "Махатма Ганди",
+      "historical_period": null,
+      "countries": [
+        "KG"
+      ],
+      "queries": {
+        "legacy": "Mahatma Gandhi",
+        "mentions": "(\"Mahatma Gandhi\" OR \"Mohandas Gandhi\" OR \"Mohandas Karamchand Gandhi\")",
+        "memory": "(\"Mahatma Gandhi\" OR \"Mohandas Gandhi\" OR \"Mohandas Karamchand Gandhi\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Mahatma Gandhi",
+        "Mohandas Gandhi",
+        "Mohandas Karamchand Gandhi",
+        "Махатма Ганди",
+        "महात्मा गांधी"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-17",
+      "entity": "i-07",
+      "section": 2,
+      "title": "Феликс Дзержинский (нац.)",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "PL",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Felix Dzerzhinsky",
+        "mentions": "Felix Dzerzhinsky",
+        "memory": "Felix Dzerzhinsky (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Felix Dzerzhinsky"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-18",
+      "entity": "ii-18",
+      "section": 2,
+      "title": "Ходжа Насреддин",
+      "historical_period": null,
+      "countries": [
+        "TX",
+        "UZ"
+      ],
+      "queries": {
+        "legacy": "Nasreddin",
+        "mentions": "Nasreddin",
+        "memory": "Nasreddin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Nasreddin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-19",
+      "entity": "ii-19",
+      "section": 2,
+      "title": "Богдан Хмельницкий",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "Bohdan Khmelnytsky",
+        "mentions": "Bohdan Khmelnytsky",
+        "memory": "Bohdan Khmelnytsky (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Bohdan Khmelnytsky"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-20",
+      "entity": "ii-20",
+      "section": 2,
+      "title": "Амангельды Иманов",
+      "historical_period": null,
+      "countries": [
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Amangeldy Imanov",
+        "mentions": "Amangeldy Imanov",
+        "memory": "Amangeldy Imanov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Amangeldy Imanov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "ii-21",
+      "entity": "ii-21",
+      "section": 2,
+      "title": "Михаил Ломоносов",
+      "historical_period": null,
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Mikhail Lomonosov",
+        "mentions": "Mikhail Lomonosov",
+        "memory": "Mikhail Lomonosov (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Mikhail Lomonosov"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-01",
+      "entity": "iii-01",
+      "section": 3,
+      "title": "Основание Российской империи (1721)",
+      "historical_period": "1721",
+      "countries": [],
+      "queries": {
+        "legacy": "Russian Empire founded 1721",
+        "mentions": "Russian Empire founded 1721",
+        "memory": "Russian Empire founded 1721 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian Empire founded 1721"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-02",
+      "entity": "iii-02",
+      "section": 3,
+      "title": "Крепостное право (1649)",
+      "historical_period": "1649",
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Russian serfdom",
+        "mentions": "Russian serfdom",
+        "memory": "Russian serfdom (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian serfdom"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-03",
+      "entity": "iii-03",
+      "section": 3,
+      "title": "Смутное время (1598-1613)",
+      "historical_period": "1598–1613",
+      "countries": [
+        "RS",
+        "LH",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "Russian Time of Troubles",
+        "mentions": "Russian Time of Troubles",
+        "memory": "Russian Time of Troubles (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian Time of Troubles"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-04",
+      "entity": "iii-04",
+      "section": 3,
+      "title": "Полтавская битва (1709)",
+      "historical_period": "1709",
+      "countries": [
+        "UP",
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Battle of Poltava",
+        "mentions": "Battle of Poltava",
+        "memory": "Battle of Poltava (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Battle of Poltava"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-05",
+      "entity": "iii-05",
+      "section": 3,
+      "title": "Присоединение Крыма (1783)",
+      "historical_period": "1783",
+      "countries": [
+        "UP",
+        "RS",
+        "TU"
+      ],
+      "queries": {
+        "legacy": "Russian annexation Crimea 1783",
+        "mentions": "(\"annexation of Crimea\" OR \"annexation of the Crimean Khanate\")",
+        "memory": "(\"annexation of Crimea\" OR \"annexation of the Crimean Khanate\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")",
+        "frame": "(\"Crimean Khanate\" OR Crimea) 1783 (annexation OR incorporation)"
+      },
+      "aliases": [
+        "annexation of Crimea",
+        "annexation of the Crimean Khanate"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-06",
+      "entity": "iii-06",
+      "section": 3,
+      "title": "Завоевание Сибири",
+      "historical_period": null,
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Russian conquest Siberia Yermak",
+        "mentions": "Russian conquest Siberia Yermak",
+        "memory": "Russian conquest Siberia Yermak (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian conquest Siberia Yermak"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-07",
+      "entity": "iii-07",
+      "section": 3,
+      "title": "Русско-турецкие войны",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "TU",
+        "GG",
+        "AM"
+      ],
+      "queries": {
+        "legacy": "Russo-Turkish wars",
+        "mentions": "Russo-Turkish wars",
+        "memory": "Russo-Turkish wars (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russo-Turkish wars"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-08",
+      "entity": "iii-08",
+      "section": 3,
+      "title": "Покорение Кавказа",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "GG"
+      ],
+      "queries": {
+        "legacy": "Russian conquest Caucasus",
+        "mentions": "Russian conquest Caucasus",
+        "memory": "Russian conquest Caucasus (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian conquest Caucasus"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-09",
+      "entity": "iii-09",
+      "section": 3,
+      "title": "Отечественная война 1812 года",
+      "historical_period": "1812",
+      "countries": [
+        "RS",
+        "PL",
+        "FR"
+      ],
+      "queries": {
+        "legacy": "Napoleonic war Russia 1812",
+        "mentions": "Napoleonic war Russia 1812",
+        "memory": "Napoleonic war Russia 1812 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Napoleonic war Russia 1812"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-10",
+      "entity": "iii-10",
+      "section": 3,
+      "title": "Отмена крепостного права (1861)",
+      "historical_period": "1861",
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Russian emancipation reform 1861",
+        "mentions": "Russian emancipation reform 1861",
+        "memory": "Russian emancipation reform 1861 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian emancipation reform 1861"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-11",
+      "entity": "iii-11",
+      "section": 3,
+      "title": "Первая мировая война",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "World War I Russia",
+        "mentions": "World War I Russia",
+        "memory": "World War I Russia (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "World War I Russia"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-12",
+      "entity": "iii-12",
+      "section": 3,
+      "title": "Февральская революция (1917)",
+      "historical_period": "1917",
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Russian February Revolution 1917",
+        "mentions": "Russian February Revolution 1917",
+        "memory": "Russian February Revolution 1917 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian February Revolution 1917"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-13",
+      "entity": "iii-13",
+      "section": 3,
+      "title": "Октябрьская революция (1917)",
+      "historical_period": "1917",
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "EN"
+      ],
+      "queries": {
+        "legacy": "Russian October Revolution 1917",
+        "mentions": "(\"October Revolution\" OR \"Bolshevik Revolution\")",
+        "memory": "(\"October Revolution\" OR \"Bolshevik Revolution\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "October Revolution",
+        "Bolshevik Revolution",
+        "Октябрьская революция",
+        "Жовтнева революція"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-14",
+      "entity": "iii-14",
+      "section": 3,
+      "title": "Гражданская война (1917-1922)",
+      "historical_period": "1917–1922",
+      "countries": [
+        "RS",
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Russian Civil War",
+        "mentions": "\"Russian Civil War\"",
+        "memory": "\"Russian Civil War\" (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian Civil War"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-15",
+      "entity": "iii-15",
+      "section": 3,
+      "title": "Голодомор (1932-1933)",
+      "historical_period": "1932–1933",
+      "countries": [
+        "UP",
+        "RS",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Holodomor",
+        "mentions": "(Holodomor OR \"Ukrainian famine of 1932\" OR \"Ukrainian famine of 1933\")",
+        "memory": "(Holodomor OR \"Ukrainian famine of 1932\" OR \"Ukrainian famine of 1933\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")",
+        "frame": "Holodomor (genocide OR recognition OR famine)"
+      },
+      "aliases": [
+        "Holodomor",
+        "Ukrainian famine of 1932",
+        "Ukrainian famine of 1933",
+        "Голодомор"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-16",
+      "entity": "iii-16",
+      "section": 3,
+      "title": "Коллективизация (1928-1933)",
+      "historical_period": "1928–1933",
+      "countries": [
+        "RS",
+        "UP",
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Soviet collectivization",
+        "mentions": "Soviet collectivization",
+        "memory": "Soviet collectivization (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Soviet collectivization"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-17",
+      "entity": "iii-17",
+      "section": 3,
+      "title": "Великая Отечественная война",
+      "historical_period": null,
+      "countries": [
+        "RS",
+        "UP",
+        "LG",
+        "EN",
+        "LH"
+      ],
+      "queries": {
+        "legacy": "Great Patriotic War",
+        "mentions": "\"Great Patriotic War\"",
+        "memory": "\"Great Patriotic War\" (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Great Patriotic War",
+        "Великая Отечественная война"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-18",
+      "entity": "iii-18",
+      "section": 3,
+      "title": "Депортация народов (1940-1950-е)",
+      "historical_period": "1940–1950",
+      "countries": [
+        "RS",
+        "KZ",
+        "GG"
+      ],
+      "queries": {
+        "legacy": "Soviet deportation peoples",
+        "mentions": "Soviet deportation peoples",
+        "memory": "Soviet deportation peoples (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Soviet deportation peoples"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-19",
+      "entity": "iii-19",
+      "section": 3,
+      "title": "Оккупация Прибалтики",
+      "historical_period": null,
+      "countries": [
+        "LG",
+        "LH",
+        "EN",
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Soviet occupation Baltic states",
+        "mentions": "Soviet occupation Baltic states",
+        "memory": "Soviet occupation Baltic states (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Soviet occupation Baltic states"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-20",
+      "entity": "iii-20",
+      "section": 3,
+      "title": "Геноцид армян (1915)",
+      "historical_period": "1915",
+      "countries": [
+        "AM",
+        "TU",
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Armenian Genocide",
+        "mentions": "(\"Armenian genocide\" OR \"Armenian massacres of 1915\")",
+        "memory": "(\"Armenian genocide\" OR \"Armenian massacres of 1915\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")",
+        "frame": "\"Armenian genocide\" (recognition OR denial)"
+      },
+      "aliases": [
+        "Armenian genocide",
+        "Armenian massacres of 1915"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-21",
+      "entity": "iii-21",
+      "section": 3,
+      "title": "Карельский вопрос и депортации",
+      "historical_period": null,
+      "countries": [
+        "FI",
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Karelian deportation Soviet",
+        "mentions": "Karelian deportation Soviet",
+        "memory": "Karelian deportation Soviet (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Karelian deportation Soviet"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-22",
+      "entity": "iii-22",
+      "section": 3,
+      "title": "Война в Афганистане (1979-1989)",
+      "historical_period": "1979–1989",
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Soviet-Afghan War",
+        "mentions": "Soviet-Afghan War",
+        "memory": "Soviet-Afghan War (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Soviet-Afghan War"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-23",
+      "entity": "iii-23",
+      "section": 3,
+      "title": "Холодная война",
+      "historical_period": null,
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Cold War Soviet Union",
+        "mentions": "Cold War Soviet Union",
+        "memory": "Cold War Soviet Union (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Cold War Soviet Union"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-24",
+      "entity": "iii-24",
+      "section": 3,
+      "title": "Чернобыльская катастрофа (1986)",
+      "historical_period": "1986",
+      "countries": [
+        "UP",
+        "RS",
+        "BO"
+      ],
+      "queries": {
+        "legacy": "Chernobyl disaster",
+        "mentions": "(\"Chernobyl disaster\" OR \"Chornobyl disaster\")",
+        "memory": "(\"Chernobyl disaster\" OR \"Chornobyl disaster\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Chernobyl disaster",
+        "Chornobyl disaster",
+        "Чернобыльская катастрофа",
+        "Чорнобильська катастрофа"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iii-25",
+      "entity": "iii-25",
+      "section": 3,
+      "title": "Распад СССР (1991)",
+      "historical_period": "1991",
+      "countries": [
+        "RS",
+        "UP",
+        "KZ",
+        "LG",
+        "EN",
+        "LH"
+      ],
+      "queries": {
+        "legacy": "Soviet Union collapse dissolution 1991",
+        "mentions": "Soviet Union collapse dissolution 1991",
+        "memory": "Soviet Union collapse dissolution 1991 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Soviet Union collapse dissolution 1991"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-01",
+      "entity": "iv-01",
+      "section": 4,
+      "title": "БНР 1918 (Беларусь)",
+      "historical_period": "1918",
+      "countries": [
+        "BO"
+      ],
+      "queries": {
+        "legacy": "Belarusian People Republic 1918",
+        "mentions": "Belarusian People Republic 1918",
+        "memory": "Belarusian People Republic 1918 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Belarusian People Republic 1918"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-02",
+      "entity": "iv-02",
+      "section": 4,
+      "title": "Куропаты (Беларусь)",
+      "historical_period": null,
+      "countries": [
+        "BO"
+      ],
+      "queries": {
+        "legacy": "Kurapaty massacre Belarus",
+        "mentions": "(Kurapaty OR Kuropaty)",
+        "memory": "(Kurapaty OR Kuropaty) (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Kurapaty",
+        "Kuropaty",
+        "Куропаты",
+        "Курапаты"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-03",
+      "entity": "iv-03",
+      "section": 4,
+      "title": "Объединение Бессарабии с Румынией (Молдова)",
+      "historical_period": null,
+      "countries": [
+        "MD",
+        "RO"
+      ],
+      "queries": {
+        "legacy": "Bessarabia union Romania 1918",
+        "mentions": "Bessarabia union Romania 1918",
+        "memory": "Bessarabia union Romania 1918 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Bessarabia union Romania 1918"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-04",
+      "entity": "iv-04",
+      "section": 4,
+      "title": "Аннексия Бессарабии 1940 (Молдова)",
+      "historical_period": "1940",
+      "countries": [
+        "MD"
+      ],
+      "queries": {
+        "legacy": "Soviet annexation Bessarabia 1940",
+        "mentions": "Soviet annexation Bessarabia 1940",
+        "memory": "Soviet annexation Bessarabia 1940 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Soviet annexation Bessarabia 1940"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-05",
+      "entity": "iv-05",
+      "section": 4,
+      "title": "Война в Приднестровье 1992 (Молдова)",
+      "historical_period": "1992",
+      "countries": [
+        "MD"
+      ],
+      "queries": {
+        "legacy": "Transnistria war 1992",
+        "mentions": "Transnistria war 1992",
+        "memory": "Transnistria war 1992 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Transnistria war 1992"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-06",
+      "entity": "iii-20",
+      "section": 4,
+      "title": "Геноцид армян 1915 (Армения)",
+      "historical_period": "1915",
+      "countries": [
+        "AM",
+        "TU"
+      ],
+      "queries": {
+        "legacy": "Armenian Genocide 1915",
+        "mentions": "(\"Armenian genocide\" OR \"Armenian massacres of 1915\")",
+        "memory": "(\"Armenian genocide\" OR \"Armenian massacres of 1915\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")",
+        "frame": "\"Armenian genocide\" (recognition OR denial)"
+      },
+      "aliases": [
+        "Armenian genocide",
+        "Armenian massacres of 1915"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-07",
+      "entity": "iv-07",
+      "section": 4,
+      "title": "Советизация Армении 1920",
+      "historical_period": "1920",
+      "countries": [
+        "AM"
+      ],
+      "queries": {
+        "legacy": "Sovietization Armenia 1920",
+        "mentions": "Sovietization Armenia 1920",
+        "memory": "Sovietization Armenia 1920 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Sovietization Armenia 1920"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-08",
+      "entity": "iv-08",
+      "section": 4,
+      "title": "Мартовские события Баку 1918 (Азербайджан)",
+      "historical_period": "1918",
+      "countries": [
+        "AJ"
+      ],
+      "queries": {
+        "legacy": "March Days Baku 1918",
+        "mentions": "March Days Baku 1918",
+        "memory": "March Days Baku 1918 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "March Days Baku 1918"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-09",
+      "entity": "iv-09",
+      "section": 4,
+      "title": "Черный январь 1990 (Азербайджан)",
+      "historical_period": "1990",
+      "countries": [
+        "AJ"
+      ],
+      "queries": {
+        "legacy": "Black January Baku 1990",
+        "mentions": "(\"Black January\" OR \"Baku January 1990\")",
+        "memory": "(\"Black January\" OR \"Baku January 1990\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Black January",
+        "Baku January 1990",
+        "Qara Yanvar",
+        "Чёрный январь",
+        "Черный январь"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-10",
+      "entity": "iv-10",
+      "section": 4,
+      "title": "Ходжалинская трагедия 1992 (Азербайджан)",
+      "historical_period": "1992",
+      "countries": [
+        "AJ",
+        "AM"
+      ],
+      "queries": {
+        "legacy": "Khojaly massacre 1992",
+        "mentions": "Khojaly massacre 1992",
+        "memory": "Khojaly massacre 1992 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Khojaly massacre 1992"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-11",
+      "entity": "iv-11",
+      "section": 4,
+      "title": "Движение Алаш 1917-1920 (Казахстан)",
+      "historical_period": "1917–1920",
+      "countries": [
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Alash movement Kazakhstan",
+        "mentions": "Alash movement Kazakhstan",
+        "memory": "Alash movement Kazakhstan (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Alash movement Kazakhstan"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-12",
+      "entity": "iv-12",
+      "section": 4,
+      "title": "Казахский голод 1931-1933",
+      "historical_period": "1931–1933",
+      "countries": [
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Kazakh famine 1930s",
+        "mentions": "(\"Kazakh famine\" OR Asharshylyk)",
+        "memory": "(\"Kazakh famine\" OR Asharshylyk) (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Kazakh famine",
+        "Asharshylyk"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-13",
+      "entity": "iv-13",
+      "section": 4,
+      "title": "Желтоксан 1986 (Казахстан)",
+      "historical_period": "1986",
+      "countries": [
+        "KZ"
+      ],
+      "queries": {
+        "legacy": "Jeltoqsan 1986 Kazakhstan",
+        "mentions": "Jeltoqsan 1986 Kazakhstan",
+        "memory": "Jeltoqsan 1986 Kazakhstan (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Jeltoqsan 1986 Kazakhstan"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-14",
+      "entity": "iv-14",
+      "section": 4,
+      "title": "Уркун / Восстание 1916 (Кыргызстан)",
+      "historical_period": "1916",
+      "countries": [
+        "KG"
+      ],
+      "queries": {
+        "legacy": "Urkun 1916 Kyrgyz revolt",
+        "mentions": "(Urkun OR \"Central Asian revolt of 1916\")",
+        "memory": "(Urkun OR \"Central Asian revolt of 1916\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Urkun",
+        "Central Asian revolt of 1916",
+        "Үркүн"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-15",
+      "entity": "iv-15",
+      "section": 4,
+      "title": "Ошские события 2010 (Кыргызстан)",
+      "historical_period": "2010",
+      "countries": [
+        "KG"
+      ],
+      "queries": {
+        "legacy": "Osh riots 2010 Kyrgyzstan",
+        "mentions": "Osh riots 2010 Kyrgyzstan",
+        "memory": "Osh riots 2010 Kyrgyzstan (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Osh riots 2010 Kyrgyzstan"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-16",
+      "entity": "iv-16",
+      "section": 4,
+      "title": "Репрессии джадидов (Узбекистан)",
+      "historical_period": null,
+      "countries": [
+        "UZ"
+      ],
+      "queries": {
+        "legacy": "Jadid repression Uzbekistan Stalin",
+        "mentions": "Jadid repression Uzbekistan Stalin",
+        "memory": "Jadid repression Uzbekistan Stalin (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Jadid repression Uzbekistan Stalin"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-17",
+      "entity": "iv-17",
+      "section": 4,
+      "title": "Андижанские события 2005 (Узбекистан)",
+      "historical_period": "2005",
+      "countries": [
+        "UZ"
+      ],
+      "queries": {
+        "legacy": "Andijan massacre 2005",
+        "mentions": "Andijan massacre 2005",
+        "memory": "Andijan massacre 2005 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Andijan massacre 2005"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-18",
+      "entity": "iv-18",
+      "section": 4,
+      "title": "Гражданская война 1992-1997 (Таджикистан)",
+      "historical_period": "1992–1997",
+      "countries": [
+        "TI"
+      ],
+      "queries": {
+        "legacy": "Tajikistan civil war",
+        "mentions": "Tajikistan civil war",
+        "memory": "Tajikistan civil war (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Tajikistan civil war"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-19",
+      "entity": "iv-19",
+      "section": 4,
+      "title": "Битва при Геок-Тепе 1881 (Туркменистан)",
+      "historical_period": "1881",
+      "countries": [
+        "TX"
+      ],
+      "queries": {
+        "legacy": "Battle of Geok Tepe 1881",
+        "mentions": "Battle of Geok Tepe 1881",
+        "memory": "Battle of Geok Tepe 1881 (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Battle of Geok Tepe 1881"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-20",
+      "entity": "iii-13",
+      "section": 4,
+      "title": "Октябрьская революция (Россия)",
+      "historical_period": null,
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "October Revolution 1917 Russia",
+        "mentions": "(\"October Revolution\" OR \"Bolshevik Revolution\")",
+        "memory": "(\"October Revolution\" OR \"Bolshevik Revolution\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "October Revolution",
+        "Bolshevik Revolution",
+        "Октябрьская революция",
+        "Жовтнева революція"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-21",
+      "entity": "iii-14",
+      "section": 4,
+      "title": "Гражданская война (Россия)",
+      "historical_period": null,
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Russian Civil War Red White",
+        "mentions": "\"Russian Civil War\"",
+        "memory": "\"Russian Civil War\" (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Russian Civil War"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-22",
+      "entity": "iii-17",
+      "section": 4,
+      "title": "ВОВ в российской памяти",
+      "historical_period": null,
+      "countries": [
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Victory Day Russia memory World War II",
+        "mentions": "\"Great Patriotic War\"",
+        "memory": "\"Great Patriotic War\" (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")",
+        "frame": "\"Victory Day\" (memory OR commemoration OR memorial)"
+      },
+      "aliases": [
+        "Great Patriotic War",
+        "Великая Отечественная война"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-23",
+      "entity": "iv-23",
+      "section": 4,
+      "title": "Переяславская рада 1654 (Украина)",
+      "historical_period": "1654",
+      "countries": [
+        "UP",
+        "RS"
+      ],
+      "queries": {
+        "legacy": "Pereyaslav Agreement 1654",
+        "mentions": "(\"Pereyaslav Agreement\" OR \"Pereiaslav Council\" OR \"Pereyaslav Rada\")",
+        "memory": "(\"Pereyaslav Agreement\" OR \"Pereiaslav Council\" OR \"Pereyaslav Rada\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "Pereyaslav Agreement",
+        "Pereiaslav Council",
+        "Pereyaslav Rada",
+        "Переяславська рада"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-24",
+      "entity": "iii-15",
+      "section": 4,
+      "title": "Голодомор 1932-1933 (Украина)",
+      "historical_period": "1932–1933",
+      "countries": [
+        "UP"
+      ],
+      "queries": {
+        "legacy": "Holodomor Ukraine genocide famine",
+        "mentions": "(Holodomor OR \"Ukrainian famine of 1932\" OR \"Ukrainian famine of 1933\")",
+        "memory": "(Holodomor OR \"Ukrainian famine of 1932\" OR \"Ukrainian famine of 1933\") (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")",
+        "frame": "Holodomor (genocide OR recognition OR famine)"
+      },
+      "aliases": [
+        "Holodomor",
+        "Ukrainian famine of 1932",
+        "Ukrainian famine of 1933",
+        "Голодомор"
+      ],
+      "validation": "требует ручной валидации"
+    },
+    {
+      "id": "iv-25",
+      "entity": "iv-25",
+      "section": 4,
+      "title": "ОУН и УПА (Украина)",
+      "historical_period": null,
+      "countries": [
+        "UP",
+        "PL"
+      ],
+      "queries": {
+        "legacy": "OUN UPA Ukraine",
+        "mentions": "OUN UPA Ukraine",
+        "memory": "OUN UPA Ukraine (commemoration OR memorial OR monument OR anniversary OR remembrance OR museum OR \"historical memory\")"
+      },
+      "aliases": [
+        "OUN UPA Ukraine"
+      ],
+      "validation": "требует ручной валидации"
+    }
+  ]
+}

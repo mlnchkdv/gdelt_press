@@ -1,0 +1,13 @@
+{
+  "run_id": "f2800910354dc5996b8fd99da47fa13c",
+  "checked_utc": "2026-12-11T15:43:23+00:00",
+  "archives_verified": 448,
+  "baseline_urls": 688427,
+  "candidate_urls": 746,
+  "cards": 96,
+  "country_rows": 251031,
+  "tone_rows": 4692,
+  "candidate_raw_tones_verified": 746,
+  "lookup_baseline_rows": 5083,
+  "prior_candidate_urls_retained": 349
+}

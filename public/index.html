@@ -1,0 +1,39 @@
+<section class="shell hero" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Архивная выборка GDELT</p>
+    <h1 id="home-title">Историческая память в медиа</h1>
+    <p class="lede">Проследите, где и когда в медиа появлялись исторические фигуры и события. Сравните темы, откройте исходные публикации и проверьте, как получены выводы.</p>
+    <div class="actions">
+      <a class="button primary" href="explore.html">Открыть инструмент <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="report.html">Читать отчёт</a>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    <p class="eyebrow">Динамика выборки</p>
+    <h2>Публикации по неделям</h2>
+    <ul class="bars">{{BARS}}</ul>
+    <figcaption>Уникальные URL с тематическими совпадениями.<br>{{PERIOD}}.</figcaption>
+  </figure>
+</section>
+<section class="shell numbers" aria-label="Основные показатели исследования">
+  <div><strong>{{CARDS}}</strong><span>карточки в каталоге</span></div>
+  <div><strong>{{ARCHIVES}}</strong><span>архива GKG</span></div>
+  <div><strong>{{BASELINE}}</strong><span>уникальных URL в базе</span></div>
+  <div><strong>{{CANDIDATES}}</strong><span>публикаций-кандидатов</span></div>
+</section>
+<section class="shell split-section">
+  <div>
+    <p class="eyebrow">Что видно в выборке</p>
+    <h2>Совпадения в {{POSITIVE}} из {{CARDS}} карточек</h2>
+    <p>Охват заметно различается по разделам. Поиск по заголовкам и извлечённым сущностям чаще находит имена, чем названия исторических событий. Совпадение может быть отсылкой в новости, историческим сюжетом или памятной практикой.</p>
+    <a class="text-link" href="report.html#coverage">Охват разделов и границы поиска <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="topic-list">
+    <h3>Темы с наибольшим числом URL</h3>
+    <ol>{{TOP_TOPICS}}</ol>
+  </div>
+</section>
+<section class="shell report-band">
+  <div><h2>Проверьте расчёты</h2><p>В отчёте — формулы долей, проверка DOC API, результаты ручной разметки, ограничения и показатели для гранта.</p></div>
+  <div class="actions"><a href="report.html" class="button secondary">Отчёт и данные</a><a href="downloads/GDELT_Historical_Memory_Report.docx" class="text-link" download>Скачать DOCX <span aria-hidden="true">↓</span></a></div>
+</section>

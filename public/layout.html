@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="gdelt-edition" content="{{EDITION_ID}}">
+  <title>{{TITLE}} · GDELT</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+  {{SCRIPT}}
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-symbol" aria-hidden="true">Г</span>
+        <span>Историческая память<span class="brand-sub">Исследование на данных GDELT</span></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html"{{NAV_HOME}}>Обзор</a>
+        <a href="explore.html"{{NAV_EXPLORE}}>Инструмент</a>
+        {{NAV_REVIEWED}}
+        <a href="report.html"{{NAV_REPORT}}>Отчёт и данные</a>
+        <a href="about.html"{{NAV_ABOUT}}>О проекте</a>
+        <!-- hosted-navigation -->
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    {{CONTENT}}
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div><strong>Историческая память в медиа</strong><p>Данные <a href="https://gdeltproject.org/about.html">The GDELT Project</a>, Global Knowledge Graph 2.1</p></div>
+      <nav aria-label="Материалы исследования">
+        <a href="report.html#method">Методика</a>
+        <a href="report.html#files">Файлы исследования</a>
+        <a href="about.html#cite">Цитирование выпуска</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv*/
+data-hosted/
+.pytest_cache/
+.playwright-cli/
+.wrangler/
+
+# Keep local research runs, full-text caches and raw GKG archives out of Git.
+/data/*
+!/data/extended/
+/data/extended/*
+!/data/extended/GDELT_Extended_Evidence.zip
+!/data/extended/independent-checks.json
+!/data/extended/reference/
+/data/extended/reference/*
+!/data/extended/reference/sources-2018.txt
+!/data/extended/reference/affinity-2021.csv
+
+# Track the two upload-ready releases without duplicating unpacked sites.
+/dist/*
+!/dist/GDELT_Public_Site.zip
+!/dist/GDELT_Cloudflare_Pages.zip
