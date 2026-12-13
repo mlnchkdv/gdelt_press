@@ -1,8 +1,13 @@
+import { compareDailyTone } from "./comparison.mjs";
+
 const element = id => document.getElementById(id);
 const form = element("research");
 const message = element("message");
 let registry;
 let latest;
+let latestSettings;
+let comparison;
+let busy = false;
 let nextAttempt = 0;
 
 function options(select, entries) {
@@ -24,7 +29,7 @@ function tabular(result) {
     };
   }
   return {
-    columns: ["Ряд", "Дата UTC (GDELT)", "Значение", "База GDELT, если передана"],
+    columns: ["Ряд", "Дата UTC (GDELT)", registry.modes[result.request.mode], "База GDELT, если передана"],
     rows: result.payload.timeline.flatMap(series => series.data.map(point => [series.series, point.date, point.value, point.norm])),
   };
 }
@@ -39,7 +44,16 @@ function render(result) {
   const retrieved = new Date(result.retrievedAt).toLocaleString("ru-RU", { timeZone: "UTC" });
   element("summary").textContent = `${status[result.status]} ${result.cached ? "Из кэша. " : ""}Получено ${retrieved} UTC.${rows.length > 250 ? " В таблице первые 250 строк, в выгрузках все." : ""}`;
   element("query").textContent = result.request.query;
-  const table = element("data");
+  const date = value => value.replace(/^(\d{4})(\d{2})(\d{2}).*$/, "$1-$2-$3");
+  const scope = result.country === "CIS9" ? "СНГ без России" : registry.countries[result.country] || "Все страны";
+  element("provenance").textContent = `${result.source}. Период запроса ${date(result.request.startdatetime)} — ${date(result.request.enddatetime)} UTC. Страна источника: ${scope}.`;
+  renderTable(element("data"), columns, rows, urlColumn);
+  element("compare-tone").hidden = result.request.mode !== "TimelineTone";
+  element("comparison").hidden = true;
+  element("result").hidden = false;
+}
+
+function renderTable(table, columns, rows, urlColumn) {
   table.replaceChildren();
   const headings = table.createTHead().insertRow();
   for (const label of columns) {
@@ -62,7 +76,6 @@ function render(result) {
       } else cell.textContent = value ?? "";
     });
   }
-  element("result").hidden = false;
 }
 
 function csvCell(value) {
@@ -80,24 +93,35 @@ function download(suffix, type, content) {
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
+function downloadCsv(suffix, columns, rows) {
+  download(suffix, "text/csv;charset=utf-8", `\uFEFF${[columns, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n")}\r\n`);
+}
+
 element("export-json").addEventListener("click", () => download("json", "application/json", JSON.stringify(latest, null, 2)));
 element("export-csv").addEventListener("click", () => {
   const { columns, rows } = tabular(latest);
-  download("csv", "text/csv;charset=utf-8", `\uFEFF${[columns, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n")}\r\n`);
+  const context = ["Источник", "Начало UTC (GDELT)", "Конец UTC (GDELT)", "Страна источника (фильтр)", "Получено UTC"];
+  const values = [latest.source, latest.request.startdatetime, latest.request.enddatetime, latest.country || "ALL", latest.retrievedAt];
+  downloadCsv("csv", [...context, ...columns], rows.map(row => [...values, ...row]));
 });
 
-element("topic").addEventListener("change", showProfiles);
-form.addEventListener("submit", async event => {
-  event.preventDefault();
+const pairedColumns = ["Дата UTC", "Публикации по запросу", "База GDELT", "Тон в ответе GDELT", "Тон при наличии совпадений", "Статус"];
+element("export-paired-json").addEventListener("click", () =>
+  download("paired.json", "application/json", JSON.stringify(comparison, null, 2)));
+element("export-paired-csv").addEventListener("click", () =>
+  downloadCsv("paired.csv", [...pairedColumns, "Источник", "ID тональности", "ID числа публикаций"],
+    comparison.rows.map(row => [...Object.values(row), latest.source, latest.id, comparison.volume.id])));
+
+async function fetchResult(data, onSuccess, waiting, done) {
+  if (busy || !form.reportValidity()) return;
   if (nextAttempt > Date.now()) {
     message.textContent = `Повторите запрос через ${Math.ceil((nextAttempt - Date.now()) / 1000)} с.`;
     return;
   }
-  const data = Object.fromEntries(new FormData(form).entries());
-  data.language = data.language.trim().toLowerCase();
+  busy = true;
   element("parameters").disabled = true;
-  element("result").hidden = true;
-  message.textContent = "Ожидается ответ GDELT…";
+  element("compare-tone").disabled = true;
+  message.textContent = waiting;
   try {
     const response = await fetch("/research/api/doc", {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${element("access-key").value.trim()}` },
@@ -110,14 +134,43 @@ form.addEventListener("submit", async event => {
       message.textContent = (result.error || `Сервер вернул HTTP ${response.status}.`) + retry;
       return;
     }
-    latest = result;
-    render(result);
-    message.textContent = "Запрос выполнен.";
+    onSuccess(result);
+    message.textContent = done;
   } catch {
     message.textContent = "Связь с исследовательским сервером прервалась. Повторите позже.";
   } finally {
+    busy = false;
     element("parameters").disabled = false;
+    element("compare-tone").disabled = false;
   }
+}
+
+element("topic").addEventListener("change", showProfiles);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.language = data.language.trim().toLowerCase();
+  fetchResult(data, result => {
+    latestSettings = data;
+    latest = result;
+    render(result);
+  }, "Ожидается ответ GDELT…", "Запрос выполнен.");
+});
+
+element("compare-tone").addEventListener("click", () => {
+  fetchResult({ ...latestSettings, mode: "TimelineVolRaw" }, volume => {
+    comparison = { tone: latest, volume, rows: null };
+    element("comparison").hidden = false;
+    try {
+      comparison.rows = compareDailyTone(latest, volume);
+      renderTable(element("comparison-data"), pairedColumns, comparison.rows.map(Object.values));
+      element("comparison-note").textContent = "";
+    } catch (error) {
+      element("comparison-note").textContent = error.message;
+      element("comparison-data").replaceChildren();
+    }
+    element("export-paired-csv").hidden = !comparison.rows;
+  }, "Запрашивается число публикаций с параметрами сохранённой тональности…", "Ответ по числу публикаций получен.");
 });
 
 try {

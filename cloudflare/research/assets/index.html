@@ -36,12 +36,24 @@
     <section id="result" hidden aria-labelledby="result-title">
       <h2 id="result-title">Результат запроса</h2>
       <p id="summary"></p>
+      <p id="provenance"></p>
       <div class="actions">
         <button id="export-json" type="button">Скачать JSON и параметры</button>
         <button id="export-csv" type="button">Скачать таблицу CSV</button>
+        <button id="compare-tone" type="button" hidden>Сверить тональность по дням</button>
       </div>
       <details><summary>Фактический поисковый запрос</summary><p id="query"></p></details>
       <div class="table-wrap" tabindex="0"><table id="data"></table></div>
+      <section id="comparison" hidden aria-labelledby="comparison-title">
+        <h3 id="comparison-title">Тональность и число публикаций за день</h3>
+        <p>Число совпадений получено из TimelineVolRaw. DOC API не сообщает, для скольких текстов рассчитана средняя тональность.</p>
+        <p id="comparison-note" role="status"></p>
+        <div class="actions">
+          <button id="export-paired-csv" type="button">Скачать сверку CSV</button>
+          <button id="export-paired-json" type="button">Скачать оба ответа JSON</button>
+        </div>
+        <div class="table-wrap" tabindex="0"><table id="comparison-data"></table></div>
+      </section>
     </section>
     <aside>
       <h2>Как читать результат</h2>
