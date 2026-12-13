@@ -14,13 +14,14 @@ function json(value, status = 200, headers = {}) {
   return Response.json(value, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers } });
 }
 
-function problem(message, status, retryAt = 0) {
-  if (!retryAt) return json({ error: message }, status);
+function problem(message, status, retryAt = 0, upstream) {
+  const body = upstream ? { error: message, upstream } : { error: message };
+  if (!retryAt) return json(body, status);
   const seconds = Math.max(1, Math.ceil((retryAt - Date.now()) / SECOND));
-  return json({ error: message, retryAt: new Date(retryAt).toISOString() }, status, { "Retry-After": String(seconds) });
+  return json({ ...body, retryAt: new Date(retryAt).toISOString() }, status, { "Retry-After": String(seconds) });
 }
 
-async function boundedJson(body, limit) {
+async function boundedText(body, limit) {
   if (!body) throw new Error("Нет данных.");
   const stream = body.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -29,9 +30,9 @@ async function boundedJson(body, limit) {
   try {
     for (;;) {
       const { done, value } = await stream.read();
-      if (done) return JSON.parse(text + decoder.decode());
+      if (done) return text + decoder.decode();
       size += value.byteLength;
-      if (size > limit) throw new Error("Превышен размер ответа.");
+      if (size > limit) throw new RangeError("Превышен допустимый размер ответа.");
       text += decoder.decode(value, { stream: true });
     }
   } catch (error) {
@@ -65,7 +66,7 @@ export default {
       if (type !== "application/json") return problem("Ожидается application/json.", 415);
       let input;
       try {
-        input = settings(await boundedJson(request.body, 4096));
+        input = settings(JSON.parse(await boundedText(request.body, 4096)));
       } catch (error) {
         return problem(error instanceof SyntaxError ? "Параметры должны быть переданы в JSON." : error.message, 400);
       }
@@ -106,6 +107,14 @@ export class GdeltDoc extends DurableObject {
     });
   }
 
+  defer(reservation, upstream, message) {
+    const streak = Math.min(reservation.streak + 1, 6);
+    const now = Date.now();
+    const until = now + cooldownMs(upstream.retryAfter, streak, now);
+    this.sql.exec("UPDATE gate SET pause = ?, streak = ? WHERE id = 1 AND lease = ?", until, streak, reservation.lease);
+    return problem(message, 429, until, upstream);
+  }
+
   async query(input) {
     const now = Date.now();
     const key = JSON.stringify([input.topic, input.profile, input.country, input.registryVersion, input.params]);
@@ -114,20 +123,36 @@ export class GdeltDoc extends DurableObject {
     if (reservation.ready) return problem("Достигнут интервал или общий лимит запросов к GDELT.", 429, reservation.ready);
     const url = new URL(endpoint);
     url.search = new URLSearchParams(input.params).toString();
+    let upstream;
     try {
-      const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(FETCH_TIMEOUT), headers: { Accept: "application/json" } });
+      const response = await fetch(url, {
+        redirect: "manual", signal: AbortSignal.timeout(FETCH_TIMEOUT), cache: "no-store",
+        headers: { Accept: "application/json", "User-Agent": "Historical-Memory-Research/1.0 (+https://gdelt-press.pages.dev/)" },
+      });
+      upstream = { status: response.status, contentType: response.headers.get("Content-Type"), retryAfter: response.headers.get("Retry-After") };
       if (!response.ok) {
         response.body?.cancel().catch(() => {});
-        if (response.status === 429) {
-          const streak = Math.min(reservation.streak + 1, 6);
-          const until = Date.now() + cooldownMs(response.headers.get("Retry-After"), streak, Date.now());
-          this.sql.exec("UPDATE gate SET pause = ?, streak = ? WHERE id = 1 AND lease = ?", until, streak, reservation.lease);
-          return problem("GDELT ограничил частоту запросов. Сервер выдержит паузу.", 429, until);
+        if (response.status === 429 || (response.status === 503 && upstream.retryAfter)) {
+          return this.defer(reservation, upstream, "GDELT попросил отложить запросы. Сервер выдержит паузу.");
         }
-        return problem(`GDELT вернул HTTP ${response.status}.`, 502);
+        return problem(`GDELT вернул HTTP ${response.status}.`, 502, 0, upstream);
       }
-      const payload = await boundedJson(response.body, MAX_RESPONSE);
-      if (!validatePayload(payload, input.mode)) return problem("GDELT вернул данные неожиданной структуры.", 502);
+      const text = await boundedText(response.body, MAX_RESPONSE);
+      let payload;
+      try {
+        payload = JSON.parse(text);
+      } catch {
+        const shortText = text.length <= 1500 && !/[<>]/.test(text) ? text.trim().replace(/\s+/g, " ") : "";
+        if (/rate[ -]?limit|too many requests|limit requests|requests? every \d+ seconds/i.test(shortText)) {
+          return this.defer(reservation, upstream, "GDELT сообщил об ограничении частоты. Сервер выдержит паузу.");
+        }
+        return problem("GDELT вернул ответ без JSON. Проверьте параметры запроса или повторите позже.", 502, 0, {
+          ...upstream, kind: "invalid-json", description: shortText.slice(0, 240),
+        });
+      }
+      if (!validatePayload(payload, input.mode)) return problem("GDELT вернул данные неожиданной структуры.", 502, 0, {
+        ...upstream, kind: "invalid-schema", fields: Object.keys(payload ?? {}).slice(0, 10),
+      });
       const count = input.mode === "ArtList" ? payload.articles.length : payload.timeline.reduce((sum, series) => sum + series.data.length, 0);
       const result = {
         id: crypto.randomUUID(), source: "GDELT DOC 2.0 API", request: input.params,
@@ -144,8 +169,9 @@ export class GdeltDoc extends DurableObject {
         this.sql.exec("UPDATE gate SET pause = 0, streak = 0 WHERE id = 1 AND lease = ?", reservation.lease);
       });
       return json(result);
-    } catch {
-      return problem("Ответ GDELT сейчас недоступен или не прошёл проверку. Повторите запрос позже.", 502);
+    } catch (error) {
+      const kind = error.name === "RangeError" ? "response-too-large" : error.name === "TimeoutError" ? "timeout" : "request-failed";
+      return problem("Не удалось получить ответ GDELT. Повторите запрос позже.", 502, 0, { ...upstream, kind });
     } finally {
       this.sql.exec("UPDATE gate SET lease = 0 WHERE id = 1 AND lease = ?", reservation.lease);
     }
