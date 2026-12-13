@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Накопление данных · Историческая память в медиа</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/collection/status.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">
+        <span class="brand-symbol" aria-hidden="true">Г</span>
+        <span>Историческая память<span class="brand-sub">Исследование на данных GDELT</span></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="/">Обзор</a><a href="/explore">Инструмент</a><a href="/report">Отчёт и данные</a>
+        <a href="/research/">Новый запрос</a><a href="/collection/" aria-current="page">Накопление данных</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell report-head" tabindex="-1">
+    <h1>Накопление данных</h1>
+    <p class="lede">Ежедневный сбор архивов GDELT GKG. Для каждого завершённого дня UTC отбираются восемь 15-минутных окон и проверяются два потока на окно.</p>
+    <p id="collection-status" class="status show" role="status">Загружается журнал сбора…</p>
+    <p id="collection-pause" hidden></p>
+    <div id="collection-table" class="table-wrap" tabindex="0" role="region" aria-label="Дневное покрытие" hidden>
+      <table>
+        <thead><tr><th scope="col">День UTC</th><th scope="col">Статус</th><th scope="col">Полные пары</th><th scope="col">Файлы</th><th scope="col">Кандидаты · СНГ без России</th></tr></thead>
+        <tbody id="collection-days"></tbody>
+      </table>
+    </div>
+    <p>Кандидаты найдены по метаданным. После проверки данные могут войти в следующий исследовательский выпуск.</p>
+    <div class="actions">
+      <a class="button primary" href="/report">Открыть опубликованный отчёт</a>
+      <a class="button secondary" href="https://github.com/mlnchkdv/gdelt_press/actions/workflows/collect-gkg.yml">Запуски на GitHub</a>
+      <a id="collection-download" class="text-link" href="https://raw.githubusercontent.com/mlnchkdv/gdelt_press/gkg-collection/status.json" hidden>Журнал JSON</a>
+      <a id="collection-tables" class="text-link" href="https://github.com/mlnchkdv/gdelt_press/tree/gkg-collection/days" hidden>Рабочие дневные таблицы</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -30,7 +30,9 @@ def build(package, output):
                 raise ValueError(f"Неверная контрольная сумма: {name}")
             if path.suffix != ".html":
                 continue
-            content = original.replace(b"<!-- hosted-navigation -->", '<a href="/research/">Новый запрос</a>'.encode())
+            content = original.replace(b"<!-- hosted-navigation -->", (
+                '<a href="/research/">Новый запрос</a><a href="/collection/">Накопление данных</a>'
+            ).encode())
             content = content.replace(b"<!-- hosted-explore -->", (
                 '<p><a class="button secondary" href="/research/">Запустить новый запрос к GDELT</a></p>'
             ).encode())
@@ -38,12 +40,14 @@ def build(package, output):
                 path.write_bytes(content)
                 release["sha256"][name] = hashlib.sha256(content).hexdigest()
 
-        for asset in sorted((ROOT / "cloudflare" / "research" / "assets").iterdir()):
-            name = f"research/{asset.name}"
-            target = staged / name
-            target.parent.mkdir(exist_ok=True)
-            shutil.copyfile(asset, target)
-            release["sha256"][name] = hashlib.sha256(target.read_bytes()).hexdigest()
+        sections = {"research": ROOT / "cloudflare" / "research" / "assets", "collection": ROOT / "cloudflare" / "collection"}
+        for section, directory in sections.items():
+            for asset in sorted(directory.iterdir()):
+                name = f"{section}/{asset.name}"
+                target = staged / name
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(asset, target)
+                release["sha256"][name] = hashlib.sha256(target.read_bytes()).hexdigest()
         manifest.write_bytes(json_bytes(release | {
             "profile": "pages-research", "snapshot_manifest_sha256": hashlib.sha256(baseline).hexdigest(),
         }))
@@ -53,6 +57,9 @@ def build(package, output):
         routes_headers = """/research/*
   Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
   Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+/collection/*
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
 """
         with (staged / "_headers").open("a", encoding="utf-8") as handle:

@@ -24,24 +24,24 @@ MAX_BYTES = 160 * 1024 * 1024
 BULK_INTERVAL = 2.5
 
 
-def plan(windows_per_stratum=1):
+def plan(windows_per_stratum=1, *, start=START, days=DAYS):
     """Choose distinct quarter-hours per UTC stratum, retaining the original draw."""
     if windows_per_stratum not in {1, 2}:
         raise ValueError("Поддерживаются одно или два окна в шестичасовой страте.")
-    for day in range(DAYS):
-        date = START + timedelta(days=day)
+    for day in range(days):
+        date = start + timedelta(days=day)
         for stratum in range(4):
             key = f"{SEED}/{date.date().isoformat()}/{stratum}"
             slot = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % 24
             offset = 1 + int.from_bytes(hashlib.sha256(f"{key}/second-window".encode()).digest()[:8], "big") % 23
             for draw, chosen in enumerate((slot, (slot + offset) % 24)[:windows_per_stratum]):
-                start = date + timedelta(hours=6 * stratum, minutes=15 * chosen)
+                slot_start = date + timedelta(hours=6 * stratum, minutes=15 * chosen)
                 for stream, suffix in (("main", ""), ("translation", ".translation")):
-                    stamp = start.strftime("%Y%m%d%H%M%S")
+                    stamp = slot_start.strftime("%Y%m%d%H%M%S")
                     filename = f"{stamp}{suffix}.gkg.csv.zip"
                     entry = {
                         "filename": filename, "url": ARCHIVE_ROOT + filename, "day": date.date().isoformat(),
-                        "start_utc": start.isoformat(), "stratum_utc": stratum, "stream": stream,
+                        "start_utc": slot_start.isoformat(), "stratum_utc": stratum, "stream": stream,
                         "slot_in_stratum": chosen, "planned_probability": windows_per_stratum / 24,
                     }
                     if windows_per_stratum > 1:

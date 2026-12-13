@@ -1,0 +1,80 @@
+name: Ежедневный сбор GKG
+
+on:
+  schedule:
+    - cron: '27 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/collect-gkg.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gdelt-gkg-pilot
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PILOT_START: '2026-12-12'
+      STATE_BRANCH: gkg-collection
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Restore verified archive scratch space
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/gdelt-gkg-pilot
+          key: gkg-pilot-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gkg-pilot-
+      - name: Load published collection state
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/gdelt-collection-state"
+          mkdir -p "$state"
+          if git ls-remote --exit-code --heads origin "refs/heads/$STATE_BRANCH" >/dev/null; then
+            git fetch --no-tags origin "refs/heads/$STATE_BRANCH"
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/gdelt-state-parent"
+            git archive FETCH_HEAD | tar -x -C "$state"
+          else
+            code=$?
+            if [[ $code != 2 ]]; then exit "$code"; fi
+          fi
+      - name: Collect and calculate daily coverage
+        run: python daily_gkg.py --state "$RUNNER_TEMP/gdelt-collection-state" --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" --start "$PILOT_START"
+      - name: Update collection journal and daily summaries
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/gdelt-collection-state"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/gdelt-collection-index"
+          export GIT_AUTHOR_NAME='GDELT collection'
+          export GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          repo="$GITHUB_WORKSPACE/.git"
+          git -C "$state" --git-dir="$repo" --work-tree="$state" add --all -- .
+          tree=$(git --git-dir="$repo" write-tree)
+          parent_file="$RUNNER_TEMP/gdelt-state-parent"
+          parents=()
+          if [[ -s "$parent_file" ]]; then
+            parent=$(cat "$parent_file")
+            if [[ $(git rev-parse "$parent^{tree}") == "$tree" ]]; then exit 0; fi
+            parents=(-p "$parent")
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Update GKG collection journal")
+          git push origin "$commit:refs/heads/$STATE_BRANCH"
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Save scratch space for a retry
+        if: steps.publish.outputs.changed == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/gdelt-gkg-pilot
+          key: gkg-pilot-${{ github.run_id }}-${{ github.run_attempt }}
