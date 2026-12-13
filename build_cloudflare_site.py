@@ -38,7 +38,7 @@ def build(package, output):
                 path.write_bytes(content)
                 release["sha256"][name] = hashlib.sha256(content).hexdigest()
 
-        for asset in (ROOT / "cloudflare" / "research" / "assets").iterdir():
+        for asset in sorted((ROOT / "cloudflare" / "research" / "assets").iterdir()):
             name = f"research/{asset.name}"
             target = staged / name
             target.parent.mkdir(exist_ok=True)
