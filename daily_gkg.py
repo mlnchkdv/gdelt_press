@@ -106,6 +106,7 @@ def status_file(folder, ledger, pilot, diagnostics, today):
     retry = ledger.get("pause_until", 0)
     write_json(folder / "status.json", {"schema": 1, "source": "GDELT GKG 2.1", "from": pilot[0].isoformat(),
                "to": pilot[-1].isoformat(), "last_run_utc": ledger.get("last_run_utc"),
+               "first_run_utc": ledger.get("first_run_utc"),
                "last_scheduled_utc": ledger.get("last_scheduled_utc"), "last_complete_day": ledger.get("last_complete_day"),
                "completed_days": sum(item["state"] == "complete" for item in days),
                "pilot_finished": all(item["state"] in FINAL_STATES for item in days),
@@ -131,6 +132,7 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
     repairs = set(backfill) | {date.fromisoformat(day) for day in ledger.get("backfill", [])}
     ledger["backfill"] = sorted(day.isoformat() for day in repairs)
     sent = 0
+    ledger.setdefault("first_run_utc", ledger.get("last_run_utc") or utc_now())
     ledger["last_run_utc"] = utc_now()
     if event == "schedule":
         ledger["last_scheduled_utc"] = ledger["last_run_utc"]

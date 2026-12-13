@@ -1,0 +1,35 @@
+"""Make a missing scheduled collection visible in GitHub without calling GDELT."""
+
+import json
+from datetime import datetime, timedelta, timezone
+from urllib.request import urlopen
+
+
+STATUS = "https://raw.githubusercontent.com/mlnchkdv/gdelt_press/gkg-collection/status.json"
+
+
+def expected_run(now):
+    deadline = now.replace(hour=5, minute=27, second=0, microsecond=0)
+    return deadline if now >= deadline + timedelta(hours=2) else deadline - timedelta(days=1)
+
+
+def check(data, now):
+    if data["pilot_finished"] and not data.get("continuous"):
+        return "Пилот закрыт. Постоянный сбор ожидает проверки покрытия."
+    expected = expected_run(now)
+    launched = datetime.fromisoformat(data.get("first_run_utc") or data["last_run_utc"])
+    if launched > expected:
+        return "Первый плановый запуск ещё не наступил."
+    scheduled = data.get("last_scheduled_utc")
+    if not scheduled or datetime.fromisoformat(scheduled) < expected:
+        raise ValueError(f"Журнал не подтверждает запуск GKG по расписанию после {expected.isoformat()}.")
+    return f"Плановый запуск подтверждён. Последний полный день: {data.get('last_complete_day') or 'ожидается'}."
+
+
+if __name__ == "__main__":
+    with urlopen(STATUS, timeout=15) as response:
+        data = json.load(response)
+    try:
+        print(check(data, datetime.now(timezone.utc)))
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
