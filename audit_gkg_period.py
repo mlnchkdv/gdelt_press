@@ -57,9 +57,12 @@ def metrics(rows):
 def source_sensitivity(rows):
     domain_counts = Counter(row["domain"] for row in rows)
     leader = min(domain_counts, key=lambda name: (-domain_counts[name], name), default=None)
+    without_domain = {domain: metrics([row for row in rows if row["domain"] != domain]) for domain in sorted(domain_counts)}
     return metrics(rows) | {
         "leading_domain": leader, "leading_domain_urls": domain_counts.get(leader, 0),
-        "without_leading_domain": metrics([row for row in rows if row["domain"] != leader]),
+        "tied_leading_domains": sorted(domain for domain, n in domain_counts.items() if n == domain_counts[leader]),
+        "without_leading_domain": without_domain[leader] if leader is not None else metrics([]),
+        "excluded_domains": without_domain,
         "known_aggregator_domain": AGGREGATOR, "known_aggregator_urls": sum(is_aggregator(row["url"]) for row in rows),
         "without_known_aggregator": metrics([row for row in rows if not is_aggregator(row["url"])]),
     }
@@ -106,6 +109,8 @@ def audit(paths):
                             "left_under_2021": len(members_2018 - members_2021),
                             "entered_under_2021": len(members_2021 - members_2018)},
         "cis9_sources": source_sensitivity([pooled_urls[url] for url in sorted(members_2018)]),
+        "cis9_source_countries": {code: source_sensitivity([row for row in pooled_urls.values() if row["sourcecountry"] == code])
+                                  for code in sorted(region)},
         "cis9_cards": {topic: source_sensitivity(by_card[topic]) for topic in topics}, "panel": panel,
     }
 
