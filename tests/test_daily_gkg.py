@@ -1,7 +1,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -60,6 +60,29 @@ class DailyGkgTest(unittest.TestCase):
             restored = ledger["days"][first.isoformat()]["files"][entry["filename"]]
             self.assertEqual(restored["sha256"], checksum)
             self.assertEqual(restored["status"], "ok")
+
+    def test_backfill_keeps_pilot_denominator_and_continuous_requires_scheduled_run(self):
+        first = date(2026, 12, 12)
+        gap = first - timedelta(days=1)
+        end = first + timedelta(days=8)
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            state, scratch = root / "state", root / "scratch"
+            daily_gkg.collect(state, scratch, first, first + timedelta(days=1), limit=0, backfill=[gap])
+            status = json.loads((state / "status.json").read_bytes())
+            self.assertEqual(len(status["days"]), 7)
+            self.assertEqual(status["extra_days"][0]["day"], gap.isoformat())
+            ledger_path = state / "ledger.json"
+            ledger = json.loads(ledger_path.read_bytes())
+            for offset in range(7):
+                ledger["days"][(first + timedelta(days=offset)).isoformat()] = {"files": {}, "state": "complete"}
+            daily_gkg.write_json(ledger_path, ledger)
+            daily_gkg.collect(state, scratch, first, end, limit=0)
+            self.assertFalse(json.loads((state / "status.json").read_bytes())["continuous"])
+            daily_gkg.collect(state, scratch, first, end, limit=0, event="schedule")
+            status = json.loads((state / "status.json").read_bytes())
+            self.assertTrue(status["continuous"])
+            self.assertEqual(status["extra_days"][-1]["day"], "2026-12-19")
 
 
 if __name__ == "__main__":

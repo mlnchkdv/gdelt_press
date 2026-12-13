@@ -34,6 +34,7 @@ jobs:
           key: gkg-pilot-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: gkg-pilot-
       - name: Load published collection state
+        id: load
         shell: bash
         run: |
           set -euo pipefail
@@ -48,9 +49,13 @@ jobs:
             if [[ $code != 2 ]]; then exit "$code"; fi
           fi
       - name: Collect and calculate daily coverage
-        run: python daily_gkg.py --state "$RUNNER_TEMP/gdelt-collection-state" --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" --start "$PILOT_START"
+        run: >-
+          python daily_gkg.py --state "$RUNNER_TEMP/gdelt-collection-state"
+          --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" --start "$PILOT_START"
+          --backfill 2026-12-11 --event "$GITHUB_EVENT_NAME"
       - name: Update collection journal and daily summaries
         id: publish
+        if: always() && steps.load.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -73,7 +78,7 @@ jobs:
           git push origin "$commit:refs/heads/$STATE_BRANCH"
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Save scratch space for a retry
-        if: steps.publish.outputs.changed == 'true'
+        if: always() && steps.publish.outputs.changed == 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/gdelt-gkg-pilot

@@ -20,6 +20,7 @@ FILES_PER_RUN = 16
 INTERVAL_SECONDS = 15
 MAX_MISSING_ATTEMPTS = 3
 CATCHUP_DAYS = 2
+FINAL_STATES = {"complete", "incomplete"}
 CODES = {"ALL", "CIS9"} | REGIONS["CIS9"]
 FIELDS = ("topic_id", "country_fips", "baseline_urls", "matched_urls", "share_pct", "tone_n", "tone_mean")
 METHOD_FILES = ("topics.json", "extended_aliases.json", "data/extended/reference/sources-2018.txt",
@@ -88,29 +89,32 @@ def summarize(day, complete, state_path):
     return summary
 
 
-def status_file(folder, ledger, first, today):
-    ends = first + timedelta(days=PILOT_DAYS - 1)
-    days = []
-    for offset in range(PILOT_DAYS):
-        day = first + timedelta(days=offset)
-        key = day.isoformat()
-        recorded = ledger["days"].get(key, {})
-        summary = read_json(folder / "days" / f"{key}.json", {}).get("summary") or {}
-        days.append({"day": key, "state": recorded.get("state", "waiting" if day < today else "planned"),
-                     "files": sum(file["status"] == "ok" for file in recorded.get("files", {}).values()),
-                     "pairs": summary.get("pairs", 0), "summary": summary or None})
-    completed = sum(item["state"] == "complete" for item in days)
-    final_days = sum(item["state"] in {"complete", "incomplete"} for item in days)
+def day_status(folder, ledger, day, today):
+    key = day.isoformat()
+    recorded = ledger["days"].get(key, {})
+    summary = read_json(folder / "days" / f"{key}.json", {}).get("summary") or {}
+    return {"day": key, "state": recorded.get("state", "waiting" if day < today else "planned"),
+            "files": sum(file["status"] == "ok" for file in recorded.get("files", {}).values()),
+            "pairs": summary.get("pairs", 0), "summary": summary or None,
+            "missing_files": [item["filename"] for item in archive_plan(day)
+                              if recorded.get("files", {}).get(item["filename"], {}).get("status") != "ok"]}
+
+
+def status_file(folder, ledger, pilot, diagnostics, today):
+    days = [day_status(folder, ledger, day, today) for day in pilot]
     now = time.time()
     retry = ledger.get("pause_until", 0)
-    write_json(folder / "status.json", {"schema": 1, "source": "GDELT GKG 2.1", "from": first.isoformat(),
-               "to": ends.isoformat(), "last_run_utc": ledger.get("last_run_utc"), "completed_days": completed,
-               "pilot_finished": final_days == PILOT_DAYS, "expected_pairs": 8, "expected_files": 16,
+    write_json(folder / "status.json", {"schema": 1, "source": "GDELT GKG 2.1", "from": pilot[0].isoformat(),
+               "to": pilot[-1].isoformat(), "last_run_utc": ledger.get("last_run_utc"),
+               "last_scheduled_utc": ledger.get("last_scheduled_utc"), "last_complete_day": ledger.get("last_complete_day"),
+               "completed_days": sum(item["state"] == "complete" for item in days),
+               "pilot_finished": all(item["state"] in FINAL_STATES for item in days),
+               "continuous": ledger.get("continuous", False), "expected_pairs": 8, "expected_files": 16,
                "retry_utc": datetime.fromtimestamp(retry, timezone.utc).isoformat() if retry > now else None,
-               "days": days})
+               "days": days, "extra_days": [day_status(folder, ledger, day, today) for day in diagnostics]})
 
 
-def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fetch):
+def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fetch, backfill=(), event="manual"):
     folder.mkdir(parents=True, exist_ok=True)
     scratch.mkdir(parents=True, exist_ok=True)
     ledger_path = folder / "ledger.json"
@@ -119,19 +123,36 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
     ledger = read_json(ledger_path, setup | {"days": {}})
     if any(ledger.get(key) != value for key, value in setup.items()):
         raise ValueError("План сбора расходится с сохранённым манифестом.")
-    if (folder / "status.json").is_file() and len(ledger["days"]) == PILOT_DAYS and all(
-            entry["state"] in {"complete", "incomplete"} for entry in ledger["days"].values()):
-        return 0
-    due = [first + timedelta(days=i) for i in range(PILOT_DAYS) if first + timedelta(days=i) < today]
-    closed = today > first + timedelta(days=PILOT_DAYS + CATCHUP_DAYS)
+    if event not in {"manual", "schedule", "push", "workflow_dispatch"}:
+        raise ValueError("Неизвестный тип запуска.")
+    pilot = [first + timedelta(days=i) for i in range(PILOT_DAYS)]
+    if any(day >= today or day >= first for day in backfill):
+        raise ValueError("Восстановить можно завершённые дни перед началом пилота.")
+    repairs = set(backfill) | {date.fromisoformat(day) for day in ledger.get("backfill", [])}
+    ledger["backfill"] = sorted(day.isoformat() for day in repairs)
     sent = 0
     ledger["last_run_utc"] = utc_now()
+    if event == "schedule":
+        ledger["last_scheduled_utc"] = ledger["last_run_utc"]
+
+    def pilot_accepted():
+        return bool(ledger.get("last_scheduled_utc")) and all(
+            ledger["days"].get(day.isoformat(), {}).get("state") == "complete" for day in pilot)
+
+    ledger["continuous"] = pilot_accepted()
+    following = pilot[-1] + timedelta(days=1)
+    if ledger["continuous"]:
+        ongoing = {following + timedelta(days=i) for i in range(max(0, (today - following).days))}
+    else:
+        ongoing = set()
+    due = sorted(day for day in repairs | set(pilot) | ongoing if day < today)
+    closed = today > first + timedelta(days=PILOT_DAYS + CATCHUP_DAYS)
     for day in due:
         key = day.isoformat()
         record = ledger["days"].setdefault(key, {"state": "waiting", "files": {}})
-        if record["state"] in {"complete", "incomplete"}:
+        if record["state"] in FINAL_STATES:
             continue
-        if closed:
+        if closed and day in pilot:
             record["state"] = "incomplete"
             continue
         available = []
@@ -191,8 +212,10 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
         write_json(ledger_path, ledger)
         if sent == limit or ledger.get("next_request", 0) - time.time() > INTERVAL_SECONDS:
             break
+    ledger["continuous"] = pilot_accepted()
+    ledger["last_complete_day"] = max((day for day, entry in ledger["days"].items() if entry["state"] == "complete"), default=None)
     write_json(ledger_path, ledger)
-    status_file(folder, ledger, first, today)
+    status_file(folder, ledger, pilot, sorted(repairs | {day for day in ongoing if day >= today - timedelta(days=14)}), today)
     return sent
 
 
@@ -202,7 +225,10 @@ if __name__ == "__main__":
     parser.add_argument("--scratch", required=True, type=Path)
     parser.add_argument("--start", required=True, type=date.fromisoformat)
     parser.add_argument("--as-of", type=date.fromisoformat)
+    parser.add_argument("--backfill", action="append", type=date.fromisoformat, default=[])
+    parser.add_argument("--event", default="manual")
     parser.add_argument("--limit", type=int, choices=range(FILES_PER_RUN + 1), default=FILES_PER_RUN)
     args = parser.parse_args()
-    requests_sent = collect(args.state, args.scratch, args.start, args.as_of or datetime.now(timezone.utc).date(), limit=args.limit)
+    requests_sent = collect(args.state, args.scratch, args.start, args.as_of or datetime.now(timezone.utc).date(),
+                            limit=args.limit, backfill=args.backfill, event=args.event)
     print(f"GKG: {requests_sent} обращений к файловому архиву, журнал {args.state / 'status.json'}", flush=True)
