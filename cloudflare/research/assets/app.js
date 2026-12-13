@@ -28,8 +28,10 @@ function tabular(result) {
       urlColumn: 5,
     };
   }
+  const label = result.request.mode === "TimelineSourceCountry"
+    ? "Доля покрытия, % (GDELT)" : registry.modes[result.request.mode];
   return {
-    columns: ["Ряд", "Дата UTC (GDELT)", registry.modes[result.request.mode], "База GDELT, если передана"],
+    columns: ["Ряд", "Дата UTC (GDELT)", label, "База GDELT, если передана"],
     rows: result.payload.timeline.flatMap(series => series.data.map(point => [series.series, point.date, point.value, point.norm])),
   };
 }
