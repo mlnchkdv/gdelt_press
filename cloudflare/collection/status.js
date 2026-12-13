@@ -2,12 +2,41 @@ const notice = document.getElementById("collection-status");
 const journal = document.getElementById("collection-download");
 const pause = document.getElementById("collection-pause");
 const freshness = document.getElementById("collection-freshness");
+const next = document.getElementById("collection-next");
+const exportStatus = document.getElementById("collection-export-status");
 const statuses = {
   planned: "Запланирован", waiting: "Ожидает загрузки", partial: "Собран частично",
   incomplete: "Есть пропуски", complete: "Собран",
 };
 const dayFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "UTC" });
 const dateTimeFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+
+async function exportDay(url, day, button) {
+  button.disabled = true;
+  exportStatus.textContent = "";
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (data.day_utc !== day || !Array.isArray(data.rows) || !/^[a-f0-9]{64}$/.test(data.inputs_sha256)) throw new Error();
+    const columns = ["Источник", "День UTC", "SHA-256 входных файлов", "Полные пары", "Карточка", "Страна источника",
+      "Уникальные URL в базе", "URL-кандидаты", "Доля кандидатов, %", "URL с тоном", "Средний V2Tone"];
+    const values = data.rows.map(row => [data.source, day, data.inputs_sha256, data.summary.pairs, row.topic_id,
+      row.country_fips, row.baseline_urls, row.matched_urls, row.share_pct, row.tone_n, row.tone_mean]);
+    const escape = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+    const csv = `\uFEFF${[columns, ...values].map(row => row.map(escape).join(",")).join("\r\n")}\r\n`;
+    const href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = `gdelt-gkg-${day}-${data.inputs_sha256.slice(0, 12)}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  } catch {
+    exportStatus.textContent = `Выгрузка за ${day} пока недоступна. Повторите позже.`;
+  } finally {
+    button.disabled = false;
+  }
+}
 
 function addDay(day, totals, today) {
   const row = document.getElementById("collection-days").insertRow();
@@ -37,6 +66,22 @@ function addDay(day, totals, today) {
     gaps.append(detail);
   }
   row.insertCell().textContent = day.summary?.cis9_candidates ?? "—";
+  const files = row.insertCell();
+  files.textContent = "—";
+  if (day.summary && /^\d{4}-\d{2}-\d{2}$/.test(day.day)) {
+    const url = new URL(`days/${day.day}.json`, journal.href);
+    const json = document.createElement("a");
+    json.href = url;
+    json.textContent = "JSON";
+    json.setAttribute("aria-label", `JSON за ${day.day}`);
+    const csv = document.createElement("button");
+    csv.type = "button";
+    csv.className = "text-button";
+    csv.textContent = "CSV";
+    csv.setAttribute("aria-label", `Скачать CSV за ${day.day}`);
+    csv.addEventListener("click", () => exportDay(url, day.day, csv));
+    files.replaceChildren(json, " · ", csv);
+  }
 }
 
 try {
@@ -61,6 +106,11 @@ try {
         freshness.textContent = `Последний день с полным покрытием: ${data.last_complete_day ? dayFormat.format(new Date(data.last_complete_day)) : "ожидается"}.`;
       }
       freshness.hidden = false;
+      const clock = Math.max(Date.now(), Date.parse(data.retry_utc || "") || 0);
+      const midnight = Math.floor(clock / 86400000) * 86400000;
+      const planned = [5, 13, 29].map(hour => midnight + (hour * 60 + 27) * 60000).find(stamp => stamp > clock);
+      next.textContent = `Ближайшее плановое окно сбора — ${dateTimeFormat.format(planned)} UTC.`;
+      next.hidden = false;
     }
     if (data.retry_utc && Date.parse(data.retry_utc) > Date.now()) {
       const reason = data.retry_http_status ? ` после HTTP ${data.retry_http_status}` : "";

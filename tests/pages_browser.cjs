@@ -42,6 +42,32 @@ async function checkWidth(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 }
 
+async function checkCollection(page) {
+  const date = "2026-12-11";
+  const summary = { pairs: 8, cis9_candidates: 3 };
+  const routes = {
+    "/mlnchkdv/gdelt_press/gkg-collection/status.json": {
+      schema: 1, days: [], completed_days: 0, continuous: true,
+      last_complete_day: date, last_run_utc: date + "T05:27:00Z", last_scheduled_utc: date + "T05:27:00Z",
+      expected_pairs: 8, expected_files: 16, extra_days: [{ day: date, pairs: 8, files: 16, state: "complete", summary }],
+    },
+    [`/mlnchkdv/gdelt_press/gkg-collection/days/${date}.json`]: {
+      source: "GDELT GKG 2.1", day_utc: date, summary, inputs_sha256: "a".repeat(64),
+      rows: [{ topic_id: "ii-11", country_fips: "CIS9", baseline_urls: 399, matched_urls: 3,
+        share_pct: .75, tone_n: 3, tone_mean: -.01 }],
+    },
+  };
+  await page.route("https://raw.githubusercontent.com/**", route => {
+    const json = routes[new URL(route.request().url()).pathname];
+    return json ? route.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json }) : route.abort();
+  });
+  await page.goto(new URL("/collection/", base).href);
+  const csv = await downloaded(page, "#collection-days button");
+  assert.match(csv, /"CIS9","399","3","0.75","3","-0.01"/);
+  assert.ok(await page.getByRole("link", { name: `JSON за ${date}` }).isVisible());
+  await checkWidth(page);
+}
+
 async function checkArchive(page) {
   await page.goto(new URL("/explore.html", base).href);
   await page.locator("#app").waitFor();
@@ -126,6 +152,7 @@ async function checkResearch(page) {
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await checkArchive(page);
+      await checkCollection(page);
       await checkResearch(page);
       assert.deepEqual(errors, []);
       await page.close();

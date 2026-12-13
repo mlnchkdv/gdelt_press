@@ -27,13 +27,15 @@
     <p id="collection-status" class="status show" role="status">Загружается журнал сбора…</p>
     <p id="collection-freshness" role="status" hidden></p>
     <p id="collection-pause" hidden></p>
+    <p id="collection-next" hidden></p>
     <div id="collection-table" class="table-wrap" tabindex="0" role="region" aria-label="Дневное покрытие" hidden>
       <table>
         <caption>Покрытие архивных окон</caption>
-        <thead><tr><th scope="col">День UTC</th><th scope="col">Статус</th><th scope="col">Полные пары</th><th scope="col">Файлы</th><th scope="col">Пропуски</th><th scope="col">Кандидаты · СНГ без России</th></tr></thead>
+        <thead><tr><th scope="col">День UTC</th><th scope="col">Статус</th><th scope="col">Полные пары</th><th scope="col">Файлы</th><th scope="col">Пропуски</th><th scope="col">Кандидаты · СНГ без России</th><th scope="col">Выгрузки дня</th></tr></thead>
         <tbody id="collection-days"></tbody>
       </table>
     </div>
+    <p id="collection-export-status" role="status"></p>
     <p>Кандидаты найдены по метаданным. После проверки данные могут войти в следующий исследовательский выпуск.</p>
     <div class="actions">
       <a class="button primary" href="/report">Открыть опубликованный отчёт</a>
