@@ -22,5 +22,16 @@ jobs:
         run: |
           python catalog.py --check
           python -m unittest discover -s tests -q
-          python verify_pages.py
+          python verify_pages.py --keep-build "$RUNNER_TEMP/gdelt-pages"
           node --test tests/doc_comparison.test.mjs
+      - name: Check desktop and mobile workflows in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gdelt-browser" --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/gdelt-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/gdelt-pages" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:8765/
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/gdelt-browser/node_modules/playwright" node tests/pages_browser.cjs
