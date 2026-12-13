@@ -79,10 +79,52 @@ class DailyGkgTest(unittest.TestCase):
             daily_gkg.write_json(ledger_path, ledger)
             daily_gkg.collect(state, scratch, first, end, limit=0)
             self.assertFalse(json.loads((state / "status.json").read_bytes())["continuous"])
+            daily_gkg.collect(state, scratch, first, end, limit=0, event="recovery")
+            self.assertFalse(json.loads((state / "status.json").read_bytes())["continuous"])
             daily_gkg.collect(state, scratch, first, end, limit=0, event="schedule")
             status = json.loads((state / "status.json").read_bytes())
             self.assertTrue(status["continuous"])
             self.assertEqual(status["extra_days"][-1]["day"], "2026-12-19")
+
+    def test_corrupt_archive_does_not_create_coverage_and_closed_day_can_be_reopened(self):
+        first = date(2026, 12, 12)
+
+        def corrupt(item, path):
+            path.write_bytes(b"not a zip")
+            return {"status": "ok", "http_status": 200, "sha256": daily_gkg.checksum(path), "bytes": 9}, 0
+
+        with tempfile.TemporaryDirectory() as work, patch.object(daily_gkg, "INTERVAL_SECONDS", 0):
+            root = Path(work)
+            state, scratch = root / "state", root / "scratch"
+            daily_gkg.collect(state, scratch, first, first + timedelta(days=1), limit=1, downloader=corrupt)
+            status = json.loads((state / "status.json").read_bytes())
+            initial = status["days"][0]
+            self.assertIsNone(initial["summary"])
+            self.assertEqual(next(iter(initial["last_attempts"].values()))["status"], "invalid_archive")
+            self.assertEqual(list(scratch.iterdir()), [])
+            today = first + timedelta(days=11)
+            daily_gkg.collect(state, scratch, first, today, limit=1, downloader=corrupt, retry_day=None)
+            closed = json.loads((state / "status.json").read_bytes())
+            self.assertEqual(closed["days"][0]["state"], "incomplete")
+            self.assertEqual(daily_gkg.collect(state, scratch, first, today, limit=1, downloader=corrupt,
+                                               retry_day=first), 1)
+            reopened = json.loads((state / "ledger.json").read_bytes())
+            self.assertIn(first.isoformat(), reopened["reopened_days"])
+            self.assertEqual(next(iter(reopened["days"][first.isoformat()]["files"].values()))["misses"], 1)
+
+    def test_interruption_leaves_next_request_slot_in_journal(self):
+        first = date(2026, 12, 12)
+        start = 1_800_000_000
+
+        def interrupted(item, path):
+            raise KeyboardInterrupt
+
+        with tempfile.TemporaryDirectory() as work, patch.object(daily_gkg.time, "time", return_value=start):
+            state = Path(work) / "state"
+            with self.assertRaises(KeyboardInterrupt):
+                daily_gkg.collect(state, Path(work) / "scratch", first, first + timedelta(days=1), downloader=interrupted)
+            ledger = json.loads((state / "ledger.json").read_bytes())
+            self.assertEqual(ledger["next_request"], start + daily_gkg.INTERVAL_SECONDS)
 
 
 if __name__ == "__main__":

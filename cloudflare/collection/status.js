@@ -24,7 +24,13 @@ function addDay(day, totals, today) {
     const list = document.createElement("ul");
     for (const name of day.missing_files) {
       const item = document.createElement("li");
-      item.textContent = name;
+      const attempt = day.last_attempts?.[name];
+      const problem = {
+        http_error: attempt?.http_status ? `HTTP ${attempt.http_status}` : "ошибка источника",
+        invalid_archive: "повреждённый ZIP", integrity_error: "расходится контрольная сумма",
+        network_error: "ошибка связи"
+      }[attempt?.status];
+      item.textContent = problem ? `${name} — ${problem}` : name;
       list.append(item);
     }
     detail.append(title, list);
@@ -57,7 +63,8 @@ try {
       freshness.hidden = false;
     }
     if (data.retry_utc && Date.parse(data.retry_utc) > Date.now()) {
-      pause.textContent = `Загрузка отложена до ${dateTimeFormat.format(new Date(data.retry_utc))} UTC.`;
+      const reason = data.retry_http_status ? ` после HTTP ${data.retry_http_status}` : "";
+      pause.textContent = `Загрузка отложена${reason} до ${dateTimeFormat.format(new Date(data.retry_utc))} UTC.`;
       pause.hidden = false;
     }
     const shown = [...data.days, ...(data.extra_days || [])].sort((a, b) => a.day.localeCompare(b.day));

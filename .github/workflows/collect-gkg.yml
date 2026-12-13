@@ -3,7 +3,13 @@ name: Ежедневный сбор GKG
 on:
   schedule:
     - cron: '27 5 * * *'
+    - cron: '27 13 * * *'
   workflow_dispatch:
+    inputs:
+      retry_day:
+        description: 'День UTC со статусом «Есть пропуски», в формате YYYY-MM-DD'
+        required: false
+        type: string
   push:
     branches: [main]
     paths: ['.github/workflows/collect-gkg.yml']
@@ -49,10 +55,18 @@ jobs:
             if [[ $code != 2 ]]; then exit "$code"; fi
           fi
       - name: Collect and calculate daily coverage
-        run: >-
-          python daily_gkg.py --state "$RUNNER_TEMP/gdelt-collection-state"
-          --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" --start "$PILOT_START"
-          --backfill 2026-12-11 --event "$GITHUB_EVENT_NAME"
+        env:
+          GKG_SCHEDULE: ${{ github.event.schedule }}
+          GKG_RETRY_DAY: ${{ inputs.retry_day }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          event="$GITHUB_EVENT_NAME"
+          if [[ "$event" == schedule && "$GKG_SCHEDULE" == '27 13 * * *' ]]; then event=recovery; fi
+          args=()
+          if [[ -n "$GKG_RETRY_DAY" ]]; then args+=(--retry-day "$GKG_RETRY_DAY"); fi
+          python daily_gkg.py --state "$RUNNER_TEMP/gdelt-collection-state" --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" \
+            --start "$PILOT_START" --backfill 2026-12-11 --event "$event" "${args[@]}"
       - name: Update collection journal and daily summaries
         id: publish
         if: always() && steps.load.outcome == 'success'

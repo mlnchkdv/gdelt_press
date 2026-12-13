@@ -93,11 +93,14 @@ def day_status(folder, ledger, day, today):
     key = day.isoformat()
     recorded = ledger["days"].get(key, {})
     summary = read_json(folder / "days" / f"{key}.json", {}).get("summary") or {}
+    files = recorded.get("files", {})
+    missing = [item["filename"] for item in archive_plan(day) if files.get(item["filename"], {}).get("status") != "ok"]
     return {"day": key, "state": recorded.get("state", "waiting" if day < today else "planned"),
             "files": sum(file["status"] == "ok" for file in recorded.get("files", {}).values()),
             "pairs": summary.get("pairs", 0), "summary": summary or None,
-            "missing_files": [item["filename"] for item in archive_plan(day)
-                              if recorded.get("files", {}).get(item["filename"], {}).get("status") != "ok"]}
+            "missing_files": missing,
+            "last_attempts": {name: {field: files[name].get(field) for field in ("status", "http_status", "checked_utc")}
+                              for name in missing if name in files}}
 
 
 def status_file(folder, ledger, pilot, diagnostics, today):
@@ -112,10 +115,12 @@ def status_file(folder, ledger, pilot, diagnostics, today):
                "pilot_finished": all(item["state"] in FINAL_STATES for item in days),
                "continuous": ledger.get("continuous", False), "expected_pairs": 8, "expected_files": 16,
                "retry_utc": datetime.fromtimestamp(retry, timezone.utc).isoformat() if retry > now else None,
+               "retry_http_status": ledger.get("pause_http_status") if retry > now else None,
                "days": days, "extra_days": [day_status(folder, ledger, day, today) for day in diagnostics]})
 
 
-def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fetch, backfill=(), event="manual"):
+def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fetch, backfill=(), event="manual",
+            retry_day=None):
     folder.mkdir(parents=True, exist_ok=True)
     scratch.mkdir(parents=True, exist_ok=True)
     ledger_path = folder / "ledger.json"
@@ -124,18 +129,31 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
     ledger = read_json(ledger_path, setup | {"days": {}})
     if any(ledger.get(key) != value for key, value in setup.items()):
         raise ValueError("План сбора расходится с сохранённым манифестом.")
-    if event not in {"manual", "schedule", "push", "workflow_dispatch"}:
+    if event not in {"manual", "schedule", "recovery", "push", "workflow_dispatch"}:
         raise ValueError("Неизвестный тип запуска.")
     pilot = [first + timedelta(days=i) for i in range(PILOT_DAYS)]
     if any(day >= today or day >= first for day in backfill):
         raise ValueError("Восстановить можно завершённые дни перед началом пилота.")
     repairs = set(backfill) | {date.fromisoformat(day) for day in ledger.get("backfill", [])}
     ledger["backfill"] = sorted(day.isoformat() for day in repairs)
+    reopened = set(ledger.get("reopened_days", []))
+    if retry_day is not None:
+        key = retry_day.isoformat()
+        record = ledger["days"].get(key)
+        if retry_day >= today or not record or record["state"] != "incomplete":
+            raise ValueError("Выберите завершённый календарный день со статусом «Есть пропуски».")
+        record["state"] = "partial"
+        for file in record["files"].values():
+            if file["status"] != "ok":
+                file["misses"] = 0
+        reopened.add(key)
+    ledger["reopened_days"] = sorted(reopened)
     sent = 0
     ledger.setdefault("first_run_utc", ledger.get("last_run_utc") or utc_now())
     ledger["last_run_utc"] = utc_now()
     if event == "schedule":
         ledger["last_scheduled_utc"] = ledger["last_run_utc"]
+    write_json(ledger_path, ledger)
 
     def pilot_accepted():
         return bool(ledger.get("last_scheduled_utc")) and all(
@@ -154,7 +172,7 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
         record = ledger["days"].setdefault(key, {"state": "waiting", "files": {}})
         if record["state"] in FINAL_STATES:
             continue
-        if closed and day in pilot:
+        if closed and day in pilot and key not in reopened:
             record["state"] = "incomplete"
             continue
         available = []
@@ -178,12 +196,15 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
             if wait > 0:
                 time.sleep(wait)
             started = time.time()
+            ledger["next_request"] = started + INTERVAL_SECONDS
+            write_json(ledger_path, ledger)
             response, delay = downloader(item, path)
             sent += 1
             restricted = response["http_status"] in {429, 503}
-            ledger["next_request"] = max(started + INTERVAL_SECONDS, time.time() + max(delay, 120 if restricted else 0))
+            ledger["next_request"] = max(ledger["next_request"], time.time() + max(delay, 120 if restricted else 0))
             if restricted:
                 ledger["pause_until"] = ledger["next_request"]
+                ledger["pause_http_status"] = response["http_status"]
             if response["status"] == "ok" and previous.get("sha256") not in (None, response["sha256"]):
                 response = {"status": "integrity_error", "http_status": 200}
                 path.unlink(missing_ok=True)
@@ -211,6 +232,9 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
         record["state"] = "complete" if current and current["pairs"] == 8 else (
             "incomplete" if all_accounted and len(available) == sum(row["status"] == "ok" for row in files.values())
             else "partial" if current else "waiting")
+        if record["state"] in FINAL_STATES:
+            reopened.discard(key)
+            ledger["reopened_days"] = sorted(reopened)
         write_json(ledger_path, ledger)
         if sent == limit or ledger.get("next_request", 0) - time.time() > INTERVAL_SECONDS:
             break
@@ -229,8 +253,9 @@ if __name__ == "__main__":
     parser.add_argument("--as-of", type=date.fromisoformat)
     parser.add_argument("--backfill", action="append", type=date.fromisoformat, default=[])
     parser.add_argument("--event", default="manual")
+    parser.add_argument("--retry-day", type=date.fromisoformat)
     parser.add_argument("--limit", type=int, choices=range(FILES_PER_RUN + 1), default=FILES_PER_RUN)
     args = parser.parse_args()
     requests_sent = collect(args.state, args.scratch, args.start, args.as_of or datetime.now(timezone.utc).date(),
-                            limit=args.limit, backfill=args.backfill, event=args.event)
+                            limit=args.limit, backfill=args.backfill, event=args.event, retry_day=args.retry_day)
     print(f"GKG: {requests_sent} обращений к файловому архиву, журнал {args.state / 'status.json'}", flush=True)
