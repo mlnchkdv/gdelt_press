@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новый запрос к GDELT · Историческая память в медиа</title>
+  <link rel="stylesheet" href="/research/app.css">
+  <script type="module" src="/research/app.js"></script>
+</head>
+<body>
+  <header><nav aria-label="Разделы исследования">
+    <a href="/">Историческая память в медиа</a>
+    <a href="/explore">Архивная выборка</a>
+    <a href="/report">Отчёт</a>
+  </nav></header>
+  <main>
+    <h1>Новый запрос к GDELT</h1>
+    <p>Выберите карточку, показатель и завершённые дни по UTC. Результаты нового запроса относятся к DOC 2.0 и выгружаются отдельно от опубликованной выборки.</p>
+    <form id="research">
+      <fieldset id="parameters" disabled>
+        <legend>Параметры запроса</legend>
+        <label>Карточка<select id="topic" name="topic" required></select></label>
+        <label>Вариант запроса<select id="profile" name="profile" required></select></label>
+        <label>Показатель<select id="mode" name="mode" required></select></label>
+        <label>Страна источника<select id="country" name="country"></select></label>
+        <label>Начало периода<input id="start" type="date" name="start" required></label>
+        <label>Конец периода<input id="end" type="date" name="end" required></label>
+        <label>Язык источника<input name="language" placeholder="Например, rus" maxlength="3" pattern="[A-Za-z]{3}"></label>
+        <label>Ключ рабочей группы<input id="access-key" type="password" autocomplete="off" required aria-describedby="key-note"></label>
+        <p id="key-note" class="help">Ключ нужен для запуска запроса. Он не включается в выгрузки.</p>
+        <button type="submit">Запустить запрос</button>
+      </fieldset>
+    </form>
+    <p id="message" role="status" aria-live="polite">Загружается каталог тем…</p>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Результат запроса</h2>
+      <p id="summary"></p>
+      <div class="actions">
+        <button id="export-json" type="button">Скачать JSON и параметры</button>
+        <button id="export-csv" type="button">Скачать таблицу CSV</button>
+      </div>
+      <details><summary>Фактический поисковый запрос</summary><p id="query"></p></details>
+      <div class="table-wrap" tabindex="0"><table id="data"></table></div>
+    </section>
+    <aside>
+      <h2>Как читать результат</h2>
+      <p>ArtList показывает время обнаружения публикации системой GDELT. При 250 записях выдача помечается как достигшая предела. Тональность относится к тексту публикации. Страна источника определяется GDELT.</p>
+    </aside>
+  </main>
+</body>
+</html>

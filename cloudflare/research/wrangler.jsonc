@@ -1,0 +1,12 @@
+{
+  "name": "gdelt-press-research",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "secrets": { "required": ["GDELT_RESEARCH_KEY"] },
+  "durable_objects": {
+    "bindings": [{ "name": "DOC", "class_name": "GdeltDoc" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GdeltDoc"] }]
+}
