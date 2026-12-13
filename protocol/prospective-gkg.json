@@ -1,0 +1,168 @@
+{
+  "run_id": "f2800910354dc5996b8fd99da47fa13c",
+  "rule_hashes": {
+    "analyze_extended.py": "fe43611d8d5a146332a6e0f98cb0e4902fe7c787c074adbf992abb63e599897a",
+    "cis_memory.py": "bda076259eb6b567ee59a66d01bfde883c0782e634be2437a41f5a6cf0808cf6",
+    "research_audit.py": "1ff67adb29f8ed58bdfe6012adff03e566bec007add6699627214bef0bd294b5",
+    "catalog.py": "cd594b76b0e880a9a27b8d7a5adb183b1fd0edd3bc396b3806c403410b60944e",
+    "research.py": "621fa7694bf1fbe107d4f4e85067c49b60b711674e728dcb83f529ff60925101",
+    "gkg.py": "35df3ebc7caf666138ad10ec7aafdb17b8dc88b2d4d0280ad54c015e7c4c9e02",
+    "topics.json": "03adc0f323b263349fe7d7a07a49e3f32a21bbd883044bd182d13aacd83fb96b",
+    "extended_aliases.json": "3237a26a11f864bb92aba7d5e6df8b947e3ce13968bbc1cae5e766830a6e8d2d",
+    "reference/sources-2018.txt": "45c0d236e698fdf8bb5690098760cc7dded796acf5ce8d4cb17fbe99a2100467",
+    "reference/affinity-2021.csv": "7cafd03b4465f89d93db74c53c8667f49e96b52b2b0a32893d82aa558846c989"
+  },
+  "evidence_sha256": "766bad0ab7be45fd15a1eca00d6383d7e8f78190f656db76a62beaba1928d1c3",
+  "design_hashes": {
+    "prospective_gkg.py": "2355306d7e8bc01c79a3d8e14e87816228cb2befcc067b32f2a7b499d051975a",
+    "multiweek.py": "dea339e52a8fb0997d7e2d08a338a91682678427e44d27bcaf090145104a8058",
+    "holdout_review.py": "a9afdc4726e323ba360a9b2180b09bdcffc547226195a2600f649f98c7628e39",
+    "selection_quality.py": "2e655bde9a484f8d4955fccc88cb81fcf5df5862caccbcae53a99f9f75e94230",
+    "study_addendum.py": "708b67c069faacefc83ced7ed8c898ddf09f94d6143b09df9af396e00b0aada1"
+  },
+  "periods": [
+    {
+      "id": "2026-12-21",
+      "start": "2026-12-21",
+      "end": "2026-12-27"
+    },
+    {
+      "id": "2027-01-04",
+      "start": "2027-01-04",
+      "end": "2027-01-10"
+    }
+  ],
+  "slots": [
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-21",
+      "files": [
+        "20261221043000.gkg.csv.zip",
+        "20261221043000.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-22",
+      "files": [
+        "20261222101500.gkg.csv.zip",
+        "20261222101500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-23",
+      "files": [
+        "20261223150000.gkg.csv.zip",
+        "20261223150000.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-24",
+      "files": [
+        "20261224224500.gkg.csv.zip",
+        "20261224224500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-25",
+      "files": [
+        "20261225041500.gkg.csv.zip",
+        "20261225041500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-26",
+      "files": [
+        "20261226103000.gkg.csv.zip",
+        "20261226103000.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "day": "2026-12-27",
+      "files": [
+        "20261227154500.gkg.csv.zip",
+        "20261227154500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-04",
+      "files": [
+        "20270104000000.gkg.csv.zip",
+        "20270104000000.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-05",
+      "files": [
+        "20270105091500.gkg.csv.zip",
+        "20270105091500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-06",
+      "files": [
+        "20270106164500.gkg.csv.zip",
+        "20270106164500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-07",
+      "files": [
+        "20270107194500.gkg.csv.zip",
+        "20270107194500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-08",
+      "files": [
+        "20270108044500.gkg.csv.zip",
+        "20270108044500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-09",
+      "files": [
+        "20270109061500.gkg.csv.zip",
+        "20270109061500.translation.gkg.csv.zip"
+      ]
+    },
+    {
+      "week": "2027-01-04",
+      "day": "2027-01-10",
+      "files": [
+        "20270110153000.gkg.csv.zip",
+        "20270110153000.translation.gkg.csv.zip"
+      ]
+    }
+  ],
+  "countries": [
+    "AJ",
+    "AM",
+    "BO",
+    "KG",
+    "KZ",
+    "MD",
+    "TI",
+    "TX",
+    "UZ"
+  ],
+  "review": "Все найденные правилами, до двух близких и до одного прочего URL в каждой страте.",
+  "strata": [
+    "week",
+    "country",
+    "language_group",
+    "retrieval_group"
+  ],
+  "registered_utc": "2026-12-13T17:10:47+00:00"
+}
