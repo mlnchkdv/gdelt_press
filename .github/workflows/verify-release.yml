@@ -33,14 +33,14 @@ jobs:
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/gdelt-worker-test" --no-audit --no-fund miniflare@5.20261208.1 esbuild@0.28.2
           GDELT_TEST_MODULES="$RUNNER_TEMP/gdelt-worker-test/node_modules" node --test tests/doc_worker.test.cjs
-      - name: Check desktop and mobile workflows in Chromium
+      - name: Check desktop and mobile workflows in Chrome
         shell: bash
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/gdelt-browser" --no-audit --no-fund playwright@1.58.2
-          "$RUNNER_TEMP/gdelt-browser/node_modules/.bin/playwright" install --with-deps chromium
+          google-chrome --version
           python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/gdelt-pages" &
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:8765/
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/gdelt-browser/node_modules/playwright" node tests/pages_browser.cjs
+          PLAYWRIGHT_CHANNEL=chrome PLAYWRIGHT_MODULE="$RUNNER_TEMP/gdelt-browser/node_modules/playwright" node tests/pages_browser.cjs
