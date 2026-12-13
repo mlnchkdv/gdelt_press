@@ -40,8 +40,8 @@ def cached(path, previous):
         return None
     try:
         if previous.get("sha256"):
-            if previous.get("status") == "ok" and path.stat().st_size == previous["bytes"] and checksum(path) == previous["sha256"]:
-                return previous
+            if path.stat().st_size == previous.get("bytes") and checksum(path) == previous["sha256"]:
+                return previous | {"status": "ok", "misses": 0}
         else:
             inspect_zip(path)
             return {"status": "ok", "http_status": 200, "bytes": path.stat().st_size, "sha256": checksum(path)}
@@ -162,7 +162,7 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
             if restricted:
                 ledger["pause_until"] = ledger["next_request"]
             if response["status"] == "ok" and previous.get("sha256") not in (None, response["sha256"]):
-                response = {"status": "integrity_error", "http_status": 200, "sha256": previous["sha256"]}
+                response = {"status": "integrity_error", "http_status": 200}
                 path.unlink(missing_ok=True)
             if response["status"] == "ok":
                 try:
@@ -172,6 +172,9 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
                     path.unlink(missing_ok=True)
             if response["status"] == "ok":
                 available.append((item, path, response["sha256"]))
+            elif previous.get("sha256"):
+                # Keep the original pin even when a replacement is unavailable or differs.
+                response.update(sha256=previous["sha256"], bytes=previous["bytes"])
             response["misses"] = 0 if response["status"] == "ok" else previous.get("misses", 0) + int(not restricted)
             files[name] = response | {"url": item["url"], "checked_utc": utc_now()}
             write_json(ledger_path, ledger)
