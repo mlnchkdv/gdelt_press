@@ -97,3 +97,25 @@ jobs:
         with:
           path: ${{ runner.temp }}/gdelt-gkg-pilot
           key: gkg-pilot-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Preserve preregistered control archives
+        id: control
+        if: always() && steps.publish.outputs.changed == 'true'
+        env:
+          GKG_RETRY_DAY: ${{ inputs.retry_day }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$GKG_RETRY_DAY" ]]; then args+=(--retry-day "$GKG_RETRY_DAY"); fi
+          count=$(python preserve_control_archives.py --state "$RUNNER_TEMP/gdelt-collection-state" \
+            --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" --output "$RUNNER_TEMP/gdelt-control" "${args[@]}")
+          if (( count > 0 )); then echo 'ready=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Retain the control windows and SHA-256 manifest
+        if: always() && steps.control.outputs.ready == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: gdelt-control-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gdelt-control
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
