@@ -1,0 +1,25 @@
+name: Исправление данных или отчёта
+description: Сообщите о расхождении в публикации, разметке, ряде или выгрузке.
+title: "[Исправление] "
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Идентификатор выпуска или ссылка на срез
+      description: Номер выпуска указан на странице «О проекте» и в release.json.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Где обнаружена ошибка
+      description: Код карточки, URL публикации, строка CSV или раздел отчёта.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Расхождение, основание и ожидаемое исправление
+      description: Укажите, что сейчас отображается, какой результат ожидается и как его можно проверить. Оставляйте только сведения для публичного просмотра.
+    validations:
+      required: true

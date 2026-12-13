@@ -3,12 +3,26 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from archive_release import unpack_verified
 from build_site import ROOT, json_bytes
+
+
+def hosted_about(page):
+    source = (ROOT / "public" / "about.html").read_bytes()
+    for section in (b"corrections", b"privacy"):
+        match = re.compile(rb'<section id="' + section + rb'">.*?</section>', re.DOTALL)
+        replacement = match.search(source)
+        if replacement is None:
+            raise ValueError("Отсутствует актуальный раздел «О проекте»")
+        page, count = match.subn(lambda _: replacement.group(), page)
+        if count != 1:
+            raise ValueError("Раздел «О проекте» в статическом выпуске отсутствует или повторяется")
+    return page
 
 
 def build(package, output):
@@ -36,6 +50,8 @@ def build(package, output):
             content = content.replace(b"<!-- hosted-explore -->", (
                 '<p><a class="button secondary" href="/research/">Запустить новый запрос к GDELT</a></p>'
             ).encode())
+            if name == "about.html":
+                content = hosted_about(content)
             if content != original:
                 path.write_bytes(content)
                 release["sha256"][name] = hashlib.sha256(content).hexdigest()
