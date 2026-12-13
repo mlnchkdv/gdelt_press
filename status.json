@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source": "GDELT GKG 2.1",
+  "from": "2026-12-12",
+  "to": "2026-12-18",
+  "last_run_utc": "2026-12-13T16:38:44+00:00",
+  "completed_days": 1,
+  "pilot_finished": false,
+  "expected_pairs": 8,
+  "expected_files": 16,
+  "retry_utc": null,
+  "days": [
+    {
+      "day": "2026-12-12",
+      "state": "complete",
+      "files": 16,
+      "pairs": 8,
+      "summary": {
+        "pairs": 8,
+        "candidates": 45,
+        "cis9_candidates": 3,
+        "baseline": 17556,
+        "cis9_baseline": 288
+      }
+    },
+    {
+      "day": "2026-12-13",
+      "state": "planned",
+      "files": 0,
+      "pairs": 0,
+      "summary": null
+    },
+    {
+      "day": "2026-12-14",
+      "state": "planned",
+      "files": 0,
+      "pairs": 0,
+      "summary": null
+    },
+    {
+      "day": "2026-12-15",
+      "state": "planned",
+      "files": 0,
+      "pairs": 0,
+      "summary": null
+    },
+    {
+      "day": "2026-12-16",
+      "state": "planned",
+      "files": 0,
+      "pairs": 0,
+      "summary": null
+    },
+    {
+      "day": "2026-12-17",
+      "state": "planned",
+      "files": 0,
+      "pairs": 0,
+      "summary": null
+    },
+    {
+      "day": "2026-12-18",
+      "state": "planned",
+      "files": 0,
+      "pairs": 0,
+      "summary": null
+    }
+  ]
+}
