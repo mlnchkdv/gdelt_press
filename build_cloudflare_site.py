@@ -11,6 +11,8 @@ from tempfile import TemporaryDirectory
 from archive_release import unpack_verified
 from build_site import ROOT, json_bytes
 
+AUDIT_FILES = ("GDELT_GKG_Robustness_2026-12-13.docx", "gkg-audit-2026-12-13.json")
+
 
 def hosted_about(page):
     source = (ROOT / "public" / "about.html").read_bytes()
@@ -52,6 +54,12 @@ def build(package, output):
             ).encode())
             if name == "about.html":
                 content = hosted_about(content)
+            if name == "report.html":
+                audit_section = (ROOT / "cloudflare" / "report-gkg-audit.html").read_bytes()
+                content = content.replace(b'<section id="coverage">', audit_section + b'\n    <section id="coverage">', 1)
+                content = content.replace(b'<a href="#coverage">', (
+                    '<a href="#gkg-robustness">Проверка устойчивости архивных результатов</a>\n      <a href="#coverage">'
+                ).encode(), 1)
             if content != original:
                 path.write_bytes(content)
                 release["sha256"][name] = hashlib.sha256(content).hexdigest()
@@ -64,6 +72,11 @@ def build(package, output):
                 target.parent.mkdir(exist_ok=True)
                 shutil.copyfile(asset, target)
                 release["sha256"][name] = hashlib.sha256(target.read_bytes()).hexdigest()
+        for asset in AUDIT_FILES:
+            name = f"downloads/{asset}"
+            target = staged / name
+            shutil.copyfile(ROOT / "protocol" / asset, target)
+            release["sha256"][name] = hashlib.sha256(target.read_bytes()).hexdigest()
         manifest.write_bytes(json_bytes(release | {
             "profile": "pages-research", "snapshot_manifest_sha256": hashlib.sha256(baseline).hexdigest(),
         }))
