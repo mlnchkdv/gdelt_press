@@ -8,7 +8,7 @@ let latest;
 let latestSettings;
 let comparison;
 let busy = false;
-let nextAttempt = 0;
+let retryDeadline = 0;
 
 function options(select, entries) {
   select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
@@ -112,10 +112,22 @@ element("export-paired-csv").addEventListener("click", () =>
   downloadCsv("paired.csv", [...pairedColumns, "Источник", "ID тональности", "ID числа публикаций"],
     comparison.rows.map(row => [...Object.values(row), latest.source, latest.id, comparison.volume.id])));
 
+function rememberRetry(response, result) {
+  const header = response.headers.get("Retry-After");
+  const serverNow = Date.parse(response.headers.get("Date") ?? "") || Date.now();
+  const headerTime = /^\d+$/.test(header ?? "") ? serverNow + Number(header) * 1000 : Date.parse(header ?? "");
+  const statedTime = Date.parse(result?.retryAt ?? "");
+  const until = Math.max(headerTime || 0, statedTime || 0);
+  const delay = Math.max(0, until - serverNow);
+  retryDeadline = performance.now() + delay;
+  return delay > 0 ? ` Следующая попытка после ${new Date(until).toLocaleString("ru-RU", { timeZone: "UTC" })} UTC.` : "";
+}
+
 async function fetchResult(data, onSuccess, waiting, done) {
-  if (busy || !form.reportValidity()) return;
-  if (nextAttempt > Date.now()) {
-    message.textContent = `Повторите запрос через ${Math.ceil((nextAttempt - Date.now()) / 1000)} с.`;
+  if (busy || !element("access-key").reportValidity()) return;
+  const remaining = retryDeadline - performance.now();
+  if (remaining > 0) {
+    message.textContent = `Повторите запрос через ${Math.ceil(remaining / 1000)} с.`;
     return;
   }
   busy = true;
@@ -127,11 +139,14 @@ async function fetchResult(data, onSuccess, waiting, done) {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${element("access-key").value.trim()}` },
       body: JSON.stringify(data),
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => null);
     if (!response.ok) {
-      nextAttempt = response.status === 429 ? Date.parse(result.retryAt) || 0 : 0;
-      const retry = nextAttempt > Date.now() ? ` Следующая попытка после ${new Date(nextAttempt).toLocaleString("ru-RU", { timeZone: "UTC" })} UTC.` : "";
-      message.textContent = (result.error || `Сервер вернул HTTP ${response.status}.`) + retry;
+      const retry = response.status === 429 ? rememberRetry(response, result) : "";
+      message.textContent = (result?.error || `Сервер вернул HTTP ${response.status}.`) + retry;
+      return;
+    }
+    if (!result) {
+      message.textContent = "Исследовательский сервер вернул ответ в неожиданном формате.";
       return;
     }
     onSuccess(result);

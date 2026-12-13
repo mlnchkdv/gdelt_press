@@ -107,8 +107,9 @@ async function checkResearch(page) {
     if (url.pathname !== "/research/api/doc") return route.continue();
     const input = route.request().postDataJSON();
     inputs.push(input);
-    if (blocked) return route.fulfill({ status: 429, headers: { "Retry-After": "1800" },
-      json: { error: "Пауза GDELT.", retryAt: new Date(Date.now() + 1800000).toISOString() } });
+    if (blocked) return route.fulfill({ status: 429, headers: {
+      "Retry-After": "120", Date: new Date(Date.now() - 240_000).toUTCString(),
+    }, json: { error: "Пауза GDELT.", retryAt: new Date(Date.now() - 120_000).toISOString() } });
     return route.fulfill({ json: fixture(input, inputs.length) });
   });
   await page.goto(new URL("/research/", base).href);
@@ -126,6 +127,7 @@ async function checkResearch(page) {
     await checkWidth(page);
   }
   await page.locator("#country").selectOption("UZ");
+  await page.locator("#start").fill("");
   await page.locator("#compare-tone").focus();
   await page.keyboard.press("Enter");
   await page.locator("#comparison-data").getByText("Нулевой средний тон", { exact: true }).waitFor();
@@ -136,11 +138,13 @@ async function checkResearch(page) {
   assert.match(pairedCsv, /Число публикаций|Публикации по запросу/);
   assert.equal(JSON.parse(pairedJson).rows[0].interpretableTone, 0);
   assert.ok(!pairedCsv.includes("fixture-access-key") && !pairedJson.includes("fixture-access-key"));
+  await page.locator("#start").fill(start);
   blocked = true;
   await submit.click();
   await page.getByText(/Пауза GDELT/).waitFor();
   assert.equal(await page.locator("#comparison").isVisible(), true);
   await submit.click();
+  await page.getByText(/Повторите запрос через/).waitFor();
   assert.equal(inputs.length, 5);
 }
 
