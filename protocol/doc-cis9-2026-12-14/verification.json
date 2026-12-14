@@ -1,0 +1,43 @@
+{
+  "query": "Islam Karimov (sourcecountry:AJ OR sourcecountry:AM OR sourcecountry:BO OR sourcecountry:KG OR sourcecountry:KZ OR sourcecountry:MD OR sourcecountry:TI OR sourcecountry:TX OR sourcecountry:UZ)",
+  "startdatetime": "20261116000000",
+  "enddatetime": "20261212235959",
+  "topic": "ii-11",
+  "profile": "mentions",
+  "country": "CIS9",
+  "evidence": [
+    {
+      "mode": "ArtList",
+      "id": "833a9eb0-737a-4677-951b-a81109d0ee07",
+      "retrievedAt": "2026-12-14T13:41:19.291Z",
+      "cached": false
+    },
+    {
+      "mode": "TimelineTone",
+      "id": "b3af78a7-dfba-4359-aa04-11c1627efeda",
+      "retrievedAt": "2026-12-13T11:58:21.049Z",
+      "cached": false
+    }
+  ],
+  "missing": [
+    "TimelineSourceCountry",
+    "TimelineVolRaw"
+  ],
+  "articleRows": 1,
+  "countrySeries": null,
+  "articleDays": [
+    {
+      "date": "2026-11-21",
+      "artListUniqueUrls": 1,
+      "rawTone": -0.8945,
+      "timelineVolRawCount": null
+    }
+  ],
+  "tonePoints": 25,
+  "warnings": [
+    "Нет сохранённого ответа TimelineSourceCountry.",
+    "Нет сохранённого ответа TimelineVolRaw."
+  ],
+  "coverage": null,
+  "rows": null
+}
