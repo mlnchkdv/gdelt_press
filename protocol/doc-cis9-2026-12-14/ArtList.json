@@ -1,0 +1,46 @@
+{
+  "id": "833a9eb0-737a-4677-951b-a81109d0ee07",
+  "source": "GDELT DOC 2.0 API",
+  "request": {
+    "query": "Islam Karimov (sourcecountry:AJ OR sourcecountry:AM OR sourcecountry:BO OR sourcecountry:KG OR sourcecountry:KZ OR sourcecountry:MD OR sourcecountry:TI OR sourcecountry:TX OR sourcecountry:UZ)",
+    "mode": "ArtList",
+    "format": "json",
+    "startdatetime": "20261116000000",
+    "enddatetime": "20261212235959",
+    "sort": "DateDesc",
+    "maxrecords": "250"
+  },
+  "topic": "ii-11",
+  "title": "Ислам Каримов",
+  "profile": "mentions",
+  "country": "CIS9",
+  "countries": [
+    "AJ",
+    "AM",
+    "BO",
+    "KG",
+    "KZ",
+    "MD",
+    "TI",
+    "TX",
+    "UZ"
+  ],
+  "registryVersion": "2026.12.10.1",
+  "retrievedAt": "2026-12-14T13:41:19.291Z",
+  "cached": false,
+  "status": "ok",
+  "payload": {
+    "articles": [
+      {
+        "url": "https://vesti.uz/v-pamyat-o-soldatah-rossijskoj-imperii/",
+        "url_mobile": "",
+        "title": "Новости Узбекистана , России , Казахстана , Украины , Белоруссии Вести . UZВ память о воинах Российской империи | Новости Узбекистана , России , Казахстана , Украины , Белоруссии",
+        "seendate": "20261121T103000Z",
+        "socialimage": "https://vesti.uz/wp-content/uploads/2023/06/118762304_1650076688506334_847127355597436869_o.webp",
+        "domain": "vesti.uz",
+        "language": "Russian",
+        "sourcecountry": "Uzbekistan"
+      }
+    ]
+  }
+}
