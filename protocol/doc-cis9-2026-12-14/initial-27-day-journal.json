@@ -1,0 +1,64 @@
+{
+  "site": "https://gdelt-press.pages.dev",
+  "topic": "ii-11",
+  "profile": "mentions",
+  "country": "CIS9",
+  "start": "2026-11-16",
+  "end": "2026-12-12",
+  "notBefore": "2026-12-13T18:56:47.4659109Z",
+  "observations": [
+    {
+      "mode": "TimelineSourceCountry",
+      "observedAt": "2026-12-14T10:01:22.238Z",
+      "responseDate": "Mon, 14 Dec 2026 10:01:21 GMT",
+      "httpStatus": 502,
+      "retryAfterSeconds": null,
+      "retryAt": null,
+      "upstream": {
+        "kind": "timeout"
+      },
+      "cached": null,
+      "resultId": null,
+      "retrievedAt": null,
+      "articleRows": null,
+      "timelines": null,
+      "timelinePoints": null
+    },
+    {
+      "mode": "ArtList",
+      "observedAt": "2026-12-14T10:02:15.747Z",
+      "responseDate": "Mon, 14 Dec 2026 10:02:15 GMT",
+      "httpStatus": 502,
+      "retryAfterSeconds": null,
+      "retryAt": null,
+      "upstream": {
+        "kind": "timeout"
+      },
+      "cached": null,
+      "resultId": null,
+      "retrievedAt": null,
+      "articleRows": null,
+      "timelines": null,
+      "timelinePoints": null
+    },
+    {
+      "mode": "TimelineTone",
+      "observedAt": "2026-12-14T10:03:03.718Z",
+      "responseDate": "Mon, 14 Dec 2026 10:03:03 GMT",
+      "httpStatus": 429,
+      "retryAfterSeconds": 3600,
+      "retryAt": "2026-12-14T11:03:03.326Z",
+      "upstream": {
+        "status": 429,
+        "contentType": null,
+        "retryAfter": null
+      },
+      "cached": null,
+      "resultId": null,
+      "retrievedAt": null,
+      "articleRows": null,
+      "timelines": null,
+      "timelinePoints": null
+    }
+  ]
+}
