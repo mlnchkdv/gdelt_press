@@ -23,6 +23,23 @@ async function saveDownload(page, selector, target) {
   await file.saveAs(target);
 }
 
+async function waitForServerPause(page, key, journal, saveJournal) {
+  for (;;) {
+    const cooldown = await page.evaluate(async access => {
+      const result = await fetch("/research/api/doc/cooldown", { headers: { Authorization: `Bearer ${access}` } });
+      return { status: result.status, body: await result.json().catch(() => null) };
+    }, key);
+    if (cooldown.status === 404) return;
+    if (cooldown.status !== 200 || !Number.isSafeInteger(cooldown.body?.remainingSeconds)
+      || cooldown.body.remainingSeconds < 0) throw new Error("Не удалось проверить паузу исследовательского сервера.");
+    journal.cooldown = cooldown.body;
+    await saveJournal();
+    if (!cooldown.body.remainingSeconds) return;
+    console.log(`Пауза DOC до ${cooldown.body.retryAt}.`);
+    await waitUntil(Date.now() + (cooldown.body.remainingSeconds + 1) * 1000);
+  }
+}
+
 function observation(response, body, mode) {
   return {
     mode, observedAt: new Date().toISOString(), responseDate: response.headers().date ?? null,
@@ -66,6 +83,7 @@ async function main() {
     const page = await browser.newPage({ acceptDownloads: true });
     await page.goto(site + "/research/");
     assert.equal(new URL(page.url()).origin, site);
+    await waitForServerPause(page, key, journal, saveJournal);
     await page.waitForFunction(() => document.getElementById("topic").options.length === 96);
     await page.locator("#access-key").fill(key);
     await page.locator("#topic").selectOption(topic);
@@ -81,7 +99,7 @@ async function main() {
       const button = pair ? page.locator("#compare-tone") : page.getByRole("button", { name: "Запустить запрос" });
       const [response] = await Promise.all([
         page.waitForResponse(response => response.url() === site + originPath
-          && response.request().method() === "POST", { timeout: 29_000 }),
+          && response.request().method() === "POST", { timeout: 65_000 }),
         button.click(),
       ]);
       const body = await response.json().catch(() => null);

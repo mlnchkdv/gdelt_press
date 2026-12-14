@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
+const { setTimeout: pause } = require("node:timers/promises");
 const tools = process.env.GDELT_TEST_MODULES;
 const { Miniflare } = require(tools ? path.join(tools, "miniflare") : "miniflare");
 const { build } = require(tools ? path.join(tools, "esbuild") : "esbuild");
@@ -32,10 +33,14 @@ async function worker(t, outboundService) {
     }],
   });
   t.after(() => mf.dispose());
-  return (data, token = key) => mf.dispatchFetch("http://local.test/api/doc", {
+  const query = (data, token = key) => mf.dispatchFetch("http://local.test/api/doc", {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify(data),
   });
+  query.cooldown = (token = key) => mf.dispatchFetch("http://local.test/api/doc/cooldown", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return query;
 }
 
 test("upstream 429 pauses all uncached modes for Retry-After", async t => {
@@ -49,16 +54,32 @@ test("upstream 429 pauses all uncached modes for Retry-After", async t => {
     return new Response(null, { status: 429, headers: { "Retry-After": "180" } });
   });
   assert.equal((await query(input, "B".repeat(43))).status, 401);
+  assert.equal((await query.cooldown("B".repeat(43))).status, 401);
+  assert.deepEqual(await (await query.cooldown()).json(), { retryAt: null, remainingSeconds: 0 });
   assert.equal((await query({ ...input, end: iso(0) })).status, 400);
   assert.equal(called, 0);
   const rejected = await query(input);
   assert.equal(rejected.status, 429);
-  assert.equal((await rejected.json()).upstream.status, 429);
+  const body = await rejected.json();
+  assert.equal(body.upstream.status, 429);
   assert.ok(Number(rejected.headers.get("Retry-After")) >= 179);
   const pending = await query({ ...input, mode: "ArtList" });
   assert.equal(pending.status, 429);
   assert.equal((await pending.json()).upstream, undefined);
+  const cooldown = await (await query.cooldown()).json();
+  assert.equal(cooldown.retryAt, body.retryAt);
+  assert.ok(cooldown.remainingSeconds >= 179);
   assert.equal(called, 1);
+});
+
+test("accepts a provider response after the former 18-second timeout", { timeout: 28_000 }, async t => {
+  const query = await worker(t, async () => {
+    await pause(18_500);
+    return Response.json({ articles: [{ title: "Fixture", url: "https://example.org/sample" }] });
+  });
+  const response = await query({ ...input, mode: "ArtList" });
+  assert.equal(response.status, 200, await response.clone().text());
+  assert.equal((await response.json()).payload.articles.length, 1);
 });
 
 test("the cache avoids repeated calls and the lease serializes concurrent modes", async t => {

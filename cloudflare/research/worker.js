@@ -5,8 +5,8 @@ const SECOND = 1000;
 const HOUR = 3600 * SECOND;
 const DAY = 24 * HOUR;
 const MAX_RESPONSE = 1024 * 1024;
-const ACTIVE_LEASE = 30 * SECOND;
-const FETCH_TIMEOUT = 18 * SECOND;
+const FETCH_TIMEOUT = 45 * SECOND;
+const ACTIVE_LEASE = FETCH_TIMEOUT + 15 * SECOND;
 const CACHE_COUNT = 80;
 const encoder = new TextEncoder();
 
@@ -52,16 +52,19 @@ export default {
     const url = new URL(request.url);
     const configured = /^[a-zA-Z0-9_-]{43}$/.test(env.GDELT_RESEARCH_KEY || "");
     if (url.pathname === "/api/healthz" && request.method === "GET") {
-      return json({ ready: configured, service: "GDELT DOC 2.0" }, configured ? 200 : 503);
+      return json({ ready: configured, service: "GDELT DOC 2.0", fetchTimeoutSeconds: FETCH_TIMEOUT / SECOND }, configured ? 200 : 503);
     }
     if (url.pathname === "/api/catalog" && request.method === "GET") return json(catalog());
-    if (url.pathname === "/api/doc") {
-      if (request.method !== "POST") return problem("Используйте POST.", 405);
+    const checkingPause = url.pathname === "/api/doc/cooldown";
+    if (url.pathname === "/api/doc" || checkingPause) {
+      const method = checkingPause ? "GET" : "POST";
+      if (request.method !== method) return problem(`Используйте ${method}.`, 405);
       if (!configured) return problem("Рабочая среда ещё не настроена.", 503);
       if (request.headers.has("Origin") && request.headers.get("Origin") !== url.origin) {
         return problem("Запрос разрешён только из рабочей среды.", 403);
       }
       if (!authorized(request, env.GDELT_RESEARCH_KEY)) return problem("Введите действующий ключ рабочей группы.", 401);
+      if (checkingPause) return json(await env.DOC.getByName("global-doc-2").cooldownStatus());
       const type = request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
       if (type !== "application/json") return problem("Ожидается application/json.", 415);
       let input;
@@ -105,6 +108,13 @@ export class GdeltDoc extends DurableObject {
       this.sql.exec("UPDATE gate SET lease = ? WHERE id = 1", lease);
       return { lease, streak: gate.streak };
     });
+  }
+
+  cooldownStatus() {
+    const now = Date.now();
+    const { pause } = this.sql.exec("SELECT pause FROM gate WHERE id = 1").one();
+    return { retryAt: pause > now ? new Date(pause).toISOString() : null,
+      remainingSeconds: Math.max(0, Math.ceil((pause - now) / SECOND)) };
   }
 
   defer(reservation, upstream, message) {
@@ -171,6 +181,9 @@ export class GdeltDoc extends DurableObject {
       return json(result);
     } catch (error) {
       const kind = error.name === "RangeError" ? "response-too-large" : error.name === "TimeoutError" ? "timeout" : "request-failed";
+      if (kind === "timeout") {
+        return problem(`GDELT не вернул полный ответ за ${FETCH_TIMEOUT / SECOND} с.`, 504, 0, { ...upstream, kind });
+      }
       return problem("Не удалось получить ответ GDELT. Повторите запрос позже.", 502, 0, { ...upstream, kind });
     } finally {
       this.sql.exec("UPDATE gate SET lease = 0 WHERE id = 1 AND lease = ?", reservation.lease);
