@@ -6,11 +6,13 @@ import json
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
 
 from archive_ingest import checksum, inspect_zip
 from catalog import ROOT, load_catalog
 from collect_extended import SEED, fetch, plan
+from exports import csv_bytes
 from gdelt_http import utc_now, write_json
 from gkg_analysis import REGIONS, calculate
 from monitor_gkg import SCHEDULE_UTC
@@ -24,6 +26,8 @@ CATCHUP_DAYS = 2
 FINAL_STATES = {"complete", "incomplete"}
 CODES = {"ALL", "CIS9"} | REGIONS["CIS9"]
 FIELDS = ("topic_id", "country_fips", "baseline_urls", "matched_urls", "share_pct", "tone_n", "tone_mean")
+CSV_COLUMNS = ("Источник", "День UTC", "SHA-256 входных файлов", "Полные пары", "Карточка", "Страна источника",
+               "Уникальные URL в базе", "URL-кандидаты", "Доля кандидатов, %", "URL с тоном", "Средний V2Tone")
 METHOD_FILES = ("topics.json", "extended_aliases.json", "data/extended/reference/sources-2018.txt",
                 "data/extended/reference/affinity-2021.csv")
 
@@ -90,15 +94,36 @@ def summarize(day, complete, state_path):
     return summary
 
 
+def daily_csv(data):
+    base = (data["source"], data["day_utc"], data["inputs_sha256"], data["summary"]["pairs"])
+    return csv_bytes((dict(zip(CSV_COLUMNS, (*base, *(row[field] for field in FIELDS)))) for row in data["rows"]),
+                     CSV_COLUMNS)
+
+
+def publish_csv(folder, data):
+    content = daily_csv(data)
+    digest = hashlib.sha256(content).hexdigest()
+    name = f"{data['day_utc']}-{digest[:12]}.csv"
+    target = folder / "days" / name
+    if not target.is_file() or checksum(target) != digest:
+        with TemporaryDirectory(prefix="gdelt-csv-", dir=folder.parent) as temp:
+            staging = Path(temp) / name
+            staging.write_bytes(content)
+            staging.replace(target)
+    return {"name": name, "sha256": digest}
+
+
 def day_status(folder, ledger, day, today):
     key = day.isoformat()
     recorded = ledger["days"].get(key, {})
-    summary = read_json(folder / "days" / f"{key}.json", {}).get("summary") or {}
+    data = read_json(folder / "days" / f"{key}.json", {})
+    summary = data.get("summary") or {}
     files = recorded.get("files", {})
     missing = [item["filename"] for item in archive_plan(day) if files.get(item["filename"], {}).get("status") != "ok"]
     return {"day": key, "state": recorded.get("state", "waiting" if day < today else "planned"),
             "files": sum(file["status"] == "ok" for file in recorded.get("files", {}).values()),
             "pairs": summary.get("pairs", 0), "summary": summary or None,
+            "csv": publish_csv(folder, data) if summary else None,
             "missing_files": missing,
             "last_attempts": {name: {field: files[name].get(field) for field in ("status", "http_status", "checked_utc")}
                               for name in missing if name in files}}

@@ -11,24 +11,42 @@ const statuses = {
 const dayFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "UTC" });
 const dateTimeFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
-async function exportDay(url, day, button) {
+async function loadDayCsv(url, day, published) {
+  if (published) {
+    if (!/^[\da-f]{64}$/.test(published.sha256)
+      || published.name !== `${day}-${published.sha256.slice(0, 12)}.csv`) throw new Error();
+    const response = await fetch(new URL(published.name, url), { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error();
+    const bytes = await response.arrayBuffer();
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    const hash = [...digest].map(value => value.toString(16).padStart(2, "0")).join("");
+    if (hash !== published.sha256) throw new Error();
+    return { data: bytes, filename: `gdelt-gkg-${published.name}` };
+  }
+  const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+  if (!response.ok) throw new Error();
+  const data = await response.json();
+  if (data.day_utc !== day || !Array.isArray(data.rows) || !/^[a-f0-9]{64}$/.test(data.inputs_sha256)) throw new Error();
+  const columns = ["Источник", "День UTC", "SHA-256 входных файлов", "Полные пары", "Карточка", "Страна источника",
+    "Уникальные URL в базе", "URL-кандидаты", "Доля кандидатов, %", "URL с тоном", "Средний V2Tone"];
+  const values = data.rows.map(row => [data.source, day, data.inputs_sha256, data.summary.pairs, row.topic_id,
+    row.country_fips, row.baseline_urls, row.matched_urls, row.share_pct, row.tone_n, row.tone_mean]);
+  const escape = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  return {
+    data: `\uFEFF${[columns, ...values].map(row => row.map(escape).join(",")).join("\r\n")}\r\n`,
+    filename: `gdelt-gkg-${day}-${data.inputs_sha256.slice(0, 12)}.csv`,
+  };
+}
+
+async function exportDay(url, day, button, published) {
   button.disabled = true;
   exportStatus.textContent = "";
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    if (data.day_utc !== day || !Array.isArray(data.rows) || !/^[a-f0-9]{64}$/.test(data.inputs_sha256)) throw new Error();
-    const columns = ["Источник", "День UTC", "SHA-256 входных файлов", "Полные пары", "Карточка", "Страна источника",
-      "Уникальные URL в базе", "URL-кандидаты", "Доля кандидатов, %", "URL с тоном", "Средний V2Tone"];
-    const values = data.rows.map(row => [data.source, day, data.inputs_sha256, data.summary.pairs, row.topic_id,
-      row.country_fips, row.baseline_urls, row.matched_urls, row.share_pct, row.tone_n, row.tone_mean]);
-    const escape = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
-    const csv = `\uFEFF${[columns, ...values].map(row => row.map(escape).join(",")).join("\r\n")}\r\n`;
-    const href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const { data, filename } = await loadDayCsv(url, day, published);
+    const href = URL.createObjectURL(new Blob([data], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = href;
-    link.download = `gdelt-gkg-${day}-${data.inputs_sha256.slice(0, 12)}.csv`;
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   } catch {
@@ -79,7 +97,7 @@ function addDay(day, totals, today) {
     csv.className = "text-button";
     csv.textContent = "CSV";
     csv.setAttribute("aria-label", `Скачать CSV за ${day.day}`);
-    csv.addEventListener("click", () => exportDay(url, day.day, csv));
+    csv.addEventListener("click", () => exportDay(url, day.day, csv, day.csv));
     files.replaceChildren(json, " · ", csv);
   }
 }

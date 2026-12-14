@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const fs = require("node:fs/promises");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
@@ -45,11 +46,16 @@ async function checkWidth(page) {
 async function checkCollection(page) {
   const date = "2026-12-11";
   const summary = { pairs: 8, cis9_candidates: 3 };
+  const content = "\uFEFFДата,Карточка,Страна,База,Совпадения,Доля,Тон n,Тон\r\n"
+    + `${date},ii-11,CIS9,399,3,0.75,3,-0.01\r\n`;
+  const sha256 = createHash("sha256").update(content).digest("hex");
+  const name = `${date}-${sha256.slice(0, 12)}.csv`;
   const routes = {
     "/mlnchkdv/gdelt_press/gkg-collection/status.json": {
       schema: 1, days: [], completed_days: 0, continuous: true,
       last_complete_day: date, last_run_utc: date + "T05:27:00Z", last_scheduled_utc: date + "T05:27:00Z",
-      expected_pairs: 8, expected_files: 16, extra_days: [{ day: date, pairs: 8, files: 16, state: "complete", summary }],
+      expected_pairs: 8, expected_files: 16,
+      extra_days: [{ day: date, pairs: 8, files: 16, state: "complete", summary, csv: { name, sha256 } }],
     },
     [`/mlnchkdv/gdelt_press/gkg-collection/days/${date}.json`]: {
       source: "GDELT GKG 2.1", day_utc: date, summary, inputs_sha256: "a".repeat(64),
@@ -57,13 +63,20 @@ async function checkCollection(page) {
         share_pct: .75, tone_n: 3, tone_mean: -.01 }],
     },
   };
+  let published = false;
   await page.route("https://raw.githubusercontent.com/**", route => {
-    const json = routes[new URL(route.request().url()).pathname];
+    const url = new URL(route.request().url()).pathname;
+    if (url === `/mlnchkdv/gdelt_press/gkg-collection/days/${name}`) {
+      published = true;
+      return route.fulfill({ contentType: "text/csv;charset=utf-8", headers: { "Access-Control-Allow-Origin": "*" }, body: content });
+    }
+    const json = routes[url];
     return json ? route.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json }) : route.abort();
   });
   await page.goto(new URL("/collection/", base).href);
   const csv = await downloaded(page, "#collection-days button");
-  assert.match(csv, /"CIS9","399","3","0.75","3","-0.01"/);
+  assert.equal(csv, content);
+  assert.equal(published, true);
   assert.ok(await page.getByRole("link", { name: `JSON за ${date}` }).isVisible());
   await checkWidth(page);
 }
