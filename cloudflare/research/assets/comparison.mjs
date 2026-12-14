@@ -38,12 +38,16 @@ export function compareDailyTone(tone, volume) {
   if ([tone, volume].some(result => result.payload.query_details?.date_resolution !== "day")) {
     throw new Error("GDELT не вернул оба ряда с дневным шагом. Попробуйте более длительный период.");
   }
-  const [start, end] = bounds(tone.request);
+  return collectDailyValues(tone, volume);
+}
+
+export function collectDailyValues(tone, volume) {
+  const [start, end] = bounds((tone ?? volume).request);
   if (!Number.isFinite(start) || !Number.isFinite(end) || end < start || end - start >= 31 * day) {
     throw new Error("В ответе неверно указан период.");
   }
-  const tones = points(tone);
-  const volumes = points(volume);
+  const tones = tone ? points(tone) : new Map();
+  const volumes = volume ? points(volume) : new Map();
   const rows = [];
   for (let stamp = start; stamp <= end; stamp += day) {
     const date = new Date(stamp).toISOString().slice(0, 10);

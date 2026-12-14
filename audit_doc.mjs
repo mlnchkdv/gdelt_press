@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { attestMatchedRequests, compareDailyTone } from "./cloudflare/research/assets/comparison.mjs";
+import { attestMatchedRequests, collectDailyValues, compareDailyTone } from "./cloudflare/research/assets/comparison.mjs";
 
 const required = ["ArtList", "TimelineSourceCountry", "TimelineTone", "TimelineVolRaw"];
 const countries = ["Azerbaijan", "Armenia", "Belarus", "Kyrgyzstan", "Kazakhstan", "Moldova", "Tajikistan", "Turkmenistan", "Uzbekistan"];
@@ -60,6 +60,9 @@ async function audit(paths) {
   const tone = byMode.get("TimelineTone");
   const volume = byMode.get("TimelineVolRaw");
   const rows = tone && volume ? compareDailyTone(tone, volume) : null;
+  const standalone = tone ?? volume;
+  const availableDailyRows = !rows && standalone?.payload.query_details?.date_resolution === "day"
+    ? collectDailyValues(tone, volume) : null;
   const coverage = rows && {
     days: rows.length,
     daysWithoutVolume: rows.filter(row => row.count === null).length,
@@ -81,8 +84,8 @@ async function audit(paths) {
     query: request.query, startdatetime: request.startdatetime, enddatetime: request.enddatetime,
     topic, profile, country, evidence, missing,
     articleRows: articles?.length ?? null, countrySeries: series?.length ?? null,
-    articleDays: articleDays(articles, tone, rows, warnings),
-    tonePoints: tone?.payload.timeline.flatMap(row => row.data).length ?? null, warnings, coverage, rows,
+    articleDays: articleDays(articles, tone, rows ?? availableDailyRows, warnings),
+    tonePoints: tone?.payload.timeline.flatMap(row => row.data).length ?? null, warnings, coverage, rows, availableDailyRows,
   };
 }
 

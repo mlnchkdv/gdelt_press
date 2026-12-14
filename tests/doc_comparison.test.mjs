@@ -59,6 +59,8 @@ test("audit reports unqueried modes without dropping an available daily comparis
   const only = JSON.parse(toneOnly.stdout);
   assert.equal(only.tonePoints, 2);
   assert.equal(only.rows, null);
+  assert.deepEqual(only.availableDailyRows.map(row => row.rawTone), [0, 0, null, null]);
+  assert.ok(only.availableDailyRows.every(row => row.count === null && row.interpretableTone === null));
   assert.equal(only.countrySeries, null);
   assert.equal(only.articleRows, null);
 
@@ -69,6 +71,7 @@ test("audit reports unqueried modes without dropping an available daily comparis
   assert.equal(result.coverage.daysWithoutVolume, 2);
   assert.equal(result.coverage.matchedPublicationsOnReportedDays, 3);
   assert.equal(result.coverage.positiveVolumeDaysWithZeroTone, 1);
+  assert.equal(result.availableDailyRows, null);
 
   const withArticles = spawnSync(process.execPath, [script, articlesFile, toneFile], { encoding: "utf8" });
   assert.equal(withArticles.status, 2, withArticles.stderr);
