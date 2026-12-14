@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: '29 5 * * *'
     - cron: '23 15 * * *'
-    # Temporary slot for confirming native scheduling after the December 14 recovery.
-    - cron: '43 15 14 12 *'
   workflow_dispatch:
     inputs:
       retry_day:
