@@ -65,6 +65,13 @@ function checkExtraction(body, mode, start, end) {
 
 async function main() {
   const [start, end, output, after] = process.argv.slice(2);
+  const firstMode = process.env.GDELT_AUDIT_FIRST_MODE || modes[0];
+  if (!modes.includes(firstMode)) throw new Error("Неизвестный режим GDELT_AUDIT_FIRST_MODE.");
+  const skipped = (process.env.GDELT_AUDIT_SKIP_MODES || "").split(",").map(mode => mode.trim()).filter(Boolean);
+  if (skipped.some(mode => !modes.includes(mode)) || skipped.includes(firstMode)) {
+    throw new Error("GDELT_AUDIT_SKIP_MODES должен содержать названия остальных режимов DOC через запятую.");
+  }
+  const order = [firstMode, ...modes.filter(mode => mode !== firstMode && !skipped.includes(mode))];
   const date = /^\d{4}-\d{2}-\d{2}$/;
   if (!date.test(start ?? "") || !date.test(end ?? "") || start > end || !output
     || (after && (!after.endsWith("Z") || !Number.isFinite(Date.parse(after))))) {
@@ -74,7 +81,7 @@ async function main() {
   if (!/^[a-zA-Z0-9_-]{43}$/.test(key ?? "")) throw new Error("Для запуска нужен GDELT_RESEARCH_KEY.");
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
   await fs.mkdir(output);
-  const journal = { site, topic, profile, country: "CIS9", start, end, notBefore: after ?? null, observations: [] };
+  const journal = { site, topic, profile, country: "CIS9", start, end, order, notBefore: after ?? null, observations: [] };
   const saveJournal = () => fs.writeFile(path.join(output, "journal.json"), JSON.stringify(journal, null, 2) + "\n");
   await saveJournal();
   if (after) await waitUntil(Date.parse(after));
@@ -92,7 +99,7 @@ async function main() {
     await page.locator("#start").fill(start);
     await page.locator("#end").fill(end);
     let toneReady = false;
-    for (const mode of modes) {
+    for (const mode of order) {
       if (journal.observations.length) await pause(35_000);
       const pair = mode === "TimelineVolRaw" && toneReady;
       if (!pair) await page.locator("#mode").selectOption(mode);
