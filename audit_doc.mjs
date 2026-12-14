@@ -5,6 +5,34 @@ const required = ["ArtList", "TimelineSourceCountry", "TimelineTone", "TimelineV
 const countries = ["Azerbaijan", "Armenia", "Belarus", "Kyrgyzstan", "Kazakhstan", "Moldova", "Tajikistan", "Turkmenistan", "Uzbekistan"];
 const cis9 = "AJ,AM,BO,KG,KZ,MD,TI,TX,UZ";
 
+function articleDays(articles, tone, paired, warnings) {
+  if (!articles) return null;
+  const toneByDay = new Map(
+    tone?.payload.query_details?.date_resolution === "day"
+      ? tone.payload.timeline[0]?.data.map(point => [point.date.slice(0, 8), point.value])
+      : [],
+  );
+  const countByDay = new Map(paired?.map(row => [row.date.replaceAll("-", ""), row.count]));
+  const byDay = new Map();
+  let undated = 0;
+  for (const article of articles) {
+    const date = /^(\d{8})T\d{6}Z$/.exec(article.seendate)?.[1];
+    if (!date) {
+      undated++;
+      continue;
+    }
+    if (!byDay.has(date)) byDay.set(date, new Set());
+    byDay.get(date).add(article.url);
+  }
+  if (undated) warnings.push(`Не определён день наблюдения GDELT у строк ArtList: ${undated}.`);
+  return [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([stamp, urls]) => ({
+    date: stamp.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3"),
+    artListUniqueUrls: urls.size,
+    rawTone: toneByDay.get(stamp) ?? null,
+    timelineVolRawCount: countByDay.get(stamp) ?? null,
+  }));
+}
+
 async function audit(paths) {
   if (!paths.length || paths.length > required.length) throw new Error(`Укажите от одной до четырёх выгрузок JSON: ${required.join(", ")}.`);
   const results = await Promise.all(paths.map(async path => JSON.parse(await readFile(path, "utf8"))));
@@ -53,6 +81,7 @@ async function audit(paths) {
     query: request.query, startdatetime: request.startdatetime, enddatetime: request.enddatetime,
     topic, profile, country, evidence, missing,
     articleRows: articles?.length ?? null, countrySeries: series?.length ?? null,
+    articleDays: articleDays(articles, tone, rows, warnings),
     tonePoints: tone?.payload.timeline.flatMap(row => row.data).length ?? null, warnings, coverage, rows,
   };
 }

@@ -46,8 +46,13 @@ test("audit reports unqueried modes without dropping an available daily comparis
     countries: ["AJ", "AM", "BO", "KG", "KZ", "MD", "TI", "TX", "UZ"] });
   const toneFile = join(output, "tone.json");
   const volumeFile = join(output, "volume.json");
+  const articlesFile = join(output, "articles.json");
   await writeFile(toneFile, JSON.stringify(valid(tone, "tone-fixture")));
   await writeFile(volumeFile, JSON.stringify(valid(volume, "volume-fixture")));
+  const article = { url: "https://example.org/article", sourcecountry: "Uzbekistan", seendate: "20261201T103000Z" };
+  await writeFile(articlesFile, JSON.stringify(valid({
+    ...response("ArtList", []), payload: { articles: [article, article] },
+  }, "articles-fixture")));
 
   const toneOnly = spawnSync(process.execPath, [script, toneFile], { encoding: "utf8" });
   assert.equal(toneOnly.status, 2, toneOnly.stderr);
@@ -64,4 +69,10 @@ test("audit reports unqueried modes without dropping an available daily comparis
   assert.equal(result.coverage.daysWithoutVolume, 2);
   assert.equal(result.coverage.matchedPublicationsOnReportedDays, 3);
   assert.equal(result.coverage.positiveVolumeDaysWithZeroTone, 1);
+
+  const withArticles = spawnSync(process.execPath, [script, articlesFile, toneFile], { encoding: "utf8" });
+  assert.equal(withArticles.status, 2, withArticles.stderr);
+  assert.deepEqual(JSON.parse(withArticles.stdout).articleDays, [
+    { date: "2026-12-01", artListUniqueUrls: 1, rawTone: 0, timelineVolRawCount: null },
+  ]);
 });
