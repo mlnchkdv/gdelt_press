@@ -81,9 +81,10 @@ class DailyGkgTest(unittest.TestCase):
             self.assertFalse(json.loads((state / "status.json").read_bytes())["continuous"])
             daily_gkg.collect(state, scratch, first, end, limit=0, event="recovery")
             self.assertFalse(json.loads((state / "status.json").read_bytes())["continuous"])
-            daily_gkg.collect(state, scratch, first, end, limit=0, event="schedule")
+            daily_gkg.collect(state, scratch, first, end, limit=0, event="schedule", run_id=1234, cron="23 15 * * *")
             status = json.loads((state / "status.json").read_bytes())
             self.assertTrue(status["continuous"])
+            self.assertEqual(status["last_scheduled_run"], {"event": "schedule", "run_id": 1234, "cron": "23 15 * * *"})
             self.assertEqual(status["extra_days"][-1]["day"], "2026-12-19")
 
     def test_corrupt_archive_does_not_create_coverage_and_closed_day_can_be_reopened(self):

@@ -6,8 +6,10 @@ from monitor_gkg import check, expected_run
 
 class ScheduledCollectionTests(unittest.TestCase):
     def test_deadline_grace_period(self):
-        self.assertEqual(expected_run(datetime.fromisoformat("2026-12-14T07:26:00+00:00")).day, 13)
-        self.assertEqual(expected_run(datetime.fromisoformat("2026-12-14T07:27:00+00:00")).day, 14)
+        self.assertEqual(expected_run(datetime.fromisoformat("2026-12-14T07:28:00+00:00")).day, 13)
+        self.assertEqual(expected_run(datetime.fromisoformat("2026-12-14T07:29:00+00:00")).day, 14)
+        self.assertEqual(expected_run(datetime.fromisoformat("2026-12-14T17:22:00+00:00")).hour, 5)
+        self.assertEqual(expected_run(datetime.fromisoformat("2026-12-14T17:23:00+00:00")).hour, 15)
 
     def test_manual_run_does_not_count_as_schedule(self):
         now = datetime.fromisoformat("2026-12-14T08:37:00+00:00")

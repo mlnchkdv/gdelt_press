@@ -2,7 +2,8 @@ name: Проверка расписания GKG
 
 on:
   schedule:
-    - cron: '37 8 * * *'
+    - cron: '39 8 * * *'
+    - cron: '47 17 * * *'
   workflow_dispatch:
 
 permissions:

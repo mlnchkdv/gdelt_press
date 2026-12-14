@@ -6,17 +6,20 @@ from urllib.request import urlopen
 
 
 STATUS = "https://raw.githubusercontent.com/mlnchkdv/gdelt_press/gkg-collection/status.json"
+SCHEDULE_UTC = ("05:29", "15:23")
 
 
-def expected_run(now):
-    deadline = now.replace(hour=5, minute=27, second=0, microsecond=0)
-    return deadline if now >= deadline + timedelta(hours=2) else deadline - timedelta(days=1)
+def expected_run(now, schedule=SCHEDULE_UTC):
+    due = now - timedelta(hours=2)
+    midnight = due.replace(hour=0, minute=0, second=0, microsecond=0)
+    slots = [midnight + timedelta(hours=int(slot[:2]), minutes=int(slot[3:])) for slot in schedule]
+    return max(slot if slot <= due else slot - timedelta(days=1) for slot in slots)
 
 
 def check(data, now):
     if data["pilot_finished"] and not data.get("continuous"):
         return "Пилот закрыт. Постоянный сбор ожидает проверки покрытия."
-    expected = expected_run(now)
+    expected = expected_run(now, data.get("schedule_utc") or SCHEDULE_UTC)
     launched = datetime.fromisoformat(data.get("first_run_utc") or data["last_run_utc"])
     if launched > expected:
         return "Первый плановый запуск ещё не наступил."

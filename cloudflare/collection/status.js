@@ -95,8 +95,10 @@ try {
     const today = new Date().toISOString().slice(0, 10);
     const title = data.continuous ? "Ежедневный сбор" : data.pilot_finished ? "Пилот завершён" : "Пилотный сбор";
     notice.textContent = `${title}. Собрано дней без пропусков: ${data.completed_days} из ${data.days.length}. Последний запуск ${dateTimeFormat.format(new Date(data.last_run_utc))} UTC.`;
-    const deadline = Date.parse(`${today}T05:27:00Z`);
-    const expected = Date.now() < deadline + 2 * 3600 * 1000 ? deadline - 86400000 : deadline;
+    const now = Date.now();
+    const schedule = data.schedule_utc?.length ? data.schedule_utc : ["05:29", "15:23"];
+    const windows = schedule.map(time => Date.parse(`${today}T${time}:00Z`)).sort((a, b) => a - b);
+    const expected = Math.max(...windows.map(time => now >= time + 2 * 3600 * 1000 ? time : time - 86400000));
     const launched = Date.parse(data.first_run_utc || data.last_run_utc);
     const scheduled = Date.parse(data.last_scheduled_utc || "");
     if (data.continuous || !data.pilot_finished) {
@@ -106,9 +108,8 @@ try {
         freshness.textContent = `Последний день с полным покрытием: ${data.last_complete_day ? dayFormat.format(new Date(data.last_complete_day)) : "ожидается"}.`;
       }
       freshness.hidden = false;
-      const clock = Math.max(Date.now(), Date.parse(data.retry_utc || "") || 0);
-      const midnight = Math.floor(clock / 86400000) * 86400000;
-      const planned = [5, 13, 29].map(hour => midnight + (hour * 60 + 27) * 60000).find(stamp => stamp > clock);
+      const clock = Math.max(now, Date.parse(data.retry_utc || "") || 0);
+      const planned = Math.min(...windows.map(time => time + Math.max(0, Math.floor((clock - time) / 86400000) + 1) * 86400000));
       next.textContent = `Ближайшее плановое окно сбора — ${dateTimeFormat.format(planned)} UTC.`;
       next.hidden = false;
     }

@@ -13,6 +13,7 @@ from catalog import ROOT, load_catalog
 from collect_extended import SEED, fetch, plan
 from gdelt_http import utc_now, write_json
 from gkg_analysis import REGIONS, calculate
+from monitor_gkg import SCHEDULE_UTC
 
 
 PILOT_DAYS = 7
@@ -111,6 +112,8 @@ def status_file(folder, ledger, pilot, diagnostics, today):
                "to": pilot[-1].isoformat(), "last_run_utc": ledger.get("last_run_utc"),
                "first_run_utc": ledger.get("first_run_utc"),
                "last_scheduled_utc": ledger.get("last_scheduled_utc"), "last_complete_day": ledger.get("last_complete_day"),
+               "schedule_utc": list(SCHEDULE_UTC), "last_trigger": ledger.get("last_trigger"),
+               "last_scheduled_run": ledger.get("last_scheduled_run"),
                "completed_days": sum(item["state"] == "complete" for item in days),
                "pilot_finished": all(item["state"] in FINAL_STATES for item in days),
                "continuous": ledger.get("continuous", False), "expected_pairs": 8, "expected_files": 16,
@@ -120,7 +123,7 @@ def status_file(folder, ledger, pilot, diagnostics, today):
 
 
 def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fetch, backfill=(), event="manual",
-            retry_day=None):
+            retry_day=None, run_id=None, cron=None):
     folder.mkdir(parents=True, exist_ok=True)
     scratch.mkdir(parents=True, exist_ok=True)
     ledger_path = folder / "ledger.json"
@@ -151,8 +154,10 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
     sent = 0
     ledger.setdefault("first_run_utc", ledger.get("last_run_utc") or utc_now())
     ledger["last_run_utc"] = utc_now()
+    ledger["last_trigger"] = {"event": event, "run_id": run_id, "cron": cron}
     if event == "schedule":
         ledger["last_scheduled_utc"] = ledger["last_run_utc"]
+        ledger["last_scheduled_run"] = ledger["last_trigger"]
     write_json(ledger_path, ledger)
 
     def pilot_accepted():
@@ -253,9 +258,12 @@ if __name__ == "__main__":
     parser.add_argument("--as-of", type=date.fromisoformat)
     parser.add_argument("--backfill", action="append", type=date.fromisoformat, default=[])
     parser.add_argument("--event", default="manual")
+    parser.add_argument("--run-id", type=int)
+    parser.add_argument("--cron")
     parser.add_argument("--retry-day", type=date.fromisoformat)
     parser.add_argument("--limit", type=int, choices=range(FILES_PER_RUN + 1), default=FILES_PER_RUN)
     args = parser.parse_args()
     requests_sent = collect(args.state, args.scratch, args.start, args.as_of or datetime.now(timezone.utc).date(),
-                            limit=args.limit, backfill=args.backfill, event=args.event, retry_day=args.retry_day)
+                            limit=args.limit, backfill=args.backfill, event=args.event, retry_day=args.retry_day,
+                            run_id=args.run_id, cron=args.cron)
     print(f"GKG: {requests_sent} обращений к файловому архиву, журнал {args.state / 'status.json'}", flush=True)
