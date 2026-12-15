@@ -606,7 +606,7 @@
       }
     }
   },
-  "last_run_utc": "2026-12-15T09:35:38+00:00",
+  "last_run_utc": "2026-12-15T12:05:45+00:00",
   "next_request": 1797327578.9063036,
   "backfill": [
     "2026-12-11"
@@ -616,8 +616,14 @@
   "reopened_days": [],
   "first_run_utc": "2026-12-13T16:54:51+00:00",
   "last_trigger": {
-    "event": "workflow_dispatch",
-    "run_id": 49509288545,
-    "cron": null
+    "event": "schedule",
+    "run_id": 49535957385,
+    "cron": "23 15 * * *"
+  },
+  "last_scheduled_utc": "2026-12-15T12:05:45+00:00",
+  "last_scheduled_run": {
+    "event": "schedule",
+    "run_id": 49535957385,
+    "cron": "23 15 * * *"
   }
 }
