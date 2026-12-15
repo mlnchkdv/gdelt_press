@@ -3,21 +3,21 @@
   "source": "GDELT GKG 2.1",
   "from": "2026-12-12",
   "to": "2026-12-18",
-  "last_run_utc": "2026-12-14T15:31:01+00:00",
+  "last_run_utc": "2026-12-15T09:35:38+00:00",
   "first_run_utc": "2026-12-13T16:54:51+00:00",
   "last_scheduled_utc": null,
-  "last_complete_day": "2026-12-13",
+  "last_complete_day": "2026-12-14",
   "schedule_utc": [
     "05:29",
     "15:23"
   ],
   "last_trigger": {
     "event": "workflow_dispatch",
-    "run_id": 49322540366,
+    "run_id": 49509288545,
     "cron": null
   },
   "last_scheduled_run": null,
-  "completed_days": 2,
+  "completed_days": 3,
   "pilot_finished": false,
   "continuous": false,
   "expected_pairs": 8,
@@ -65,29 +65,21 @@
     },
     {
       "day": "2026-12-14",
-      "state": "planned",
-      "files": 0,
-      "pairs": 0,
-      "summary": null,
-      "csv": null,
-      "missing_files": [
-        "20261214044500.gkg.csv.zip",
-        "20261214044500.translation.gkg.csv.zip",
-        "20261214010000.gkg.csv.zip",
-        "20261214010000.translation.gkg.csv.zip",
-        "20261214100000.gkg.csv.zip",
-        "20261214100000.translation.gkg.csv.zip",
-        "20261214103000.gkg.csv.zip",
-        "20261214103000.translation.gkg.csv.zip",
-        "20261214173000.gkg.csv.zip",
-        "20261214173000.translation.gkg.csv.zip",
-        "20261214164500.gkg.csv.zip",
-        "20261214164500.translation.gkg.csv.zip",
-        "20261214193000.gkg.csv.zip",
-        "20261214193000.translation.gkg.csv.zip",
-        "20261214221500.gkg.csv.zip",
-        "20261214221500.translation.gkg.csv.zip"
-      ],
+      "state": "complete",
+      "files": 16,
+      "pairs": 8,
+      "summary": {
+        "pairs": 8,
+        "candidates": 27,
+        "cis9_candidates": 1,
+        "baseline": 26210,
+        "cis9_baseline": 408
+      },
+      "csv": {
+        "name": "2026-12-14-98656931d3f3.csv",
+        "sha256": "98656931d3f3bd214439a20603b4a294d2c7b0de53ab7e6360fbd443f6bbc484"
+      },
+      "missing_files": [],
       "last_attempts": {}
     },
     {
