@@ -121,7 +121,10 @@ try {
     const scheduled = Date.parse(data.last_scheduled_utc || "");
     if (data.continuous || !data.pilot_finished) {
       if (launched <= expected && (!Number.isFinite(scheduled) || scheduled < expected)) {
-        freshness.textContent = `Запуск по расписанию после ${dateTimeFormat.format(expected)} UTC ещё не подтверждён.`;
+        const fallback = data.last_fallback_run;
+        freshness.textContent = fallback && Date.parse(fallback.fallback_for) === expected
+          ? `Плановый слот ${dateTimeFormat.format(expected)} UTC обработал резервный запуск № ${fallback.run_id}.`
+          : `Запуск по расписанию после ${dateTimeFormat.format(expected)} UTC ещё не подтверждён.`;
       } else {
         freshness.textContent = `Последний день с полным покрытием: ${data.last_complete_day ? dayFormat.format(new Date(data.last_complete_day)) : "ожидается"}.`;
       }

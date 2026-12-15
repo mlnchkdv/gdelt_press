@@ -139,6 +139,7 @@ def status_file(folder, ledger, pilot, diagnostics, today):
                "last_scheduled_utc": ledger.get("last_scheduled_utc"), "last_complete_day": ledger.get("last_complete_day"),
                "schedule_utc": list(SCHEDULE_UTC), "last_trigger": ledger.get("last_trigger"),
                "last_scheduled_run": ledger.get("last_scheduled_run"),
+               "last_fallback_run": ledger.get("last_fallback_run"),
                "completed_days": sum(item["state"] == "complete" for item in days),
                "pilot_finished": all(item["state"] in FINAL_STATES for item in days),
                "continuous": ledger.get("continuous", False), "expected_pairs": 8, "expected_files": 16,
@@ -148,7 +149,7 @@ def status_file(folder, ledger, pilot, diagnostics, today):
 
 
 def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fetch, backfill=(), event="manual",
-            retry_day=None, run_id=None, cron=None):
+            retry_day=None, run_id=None, cron=None, fallback_for=None):
     folder.mkdir(parents=True, exist_ok=True)
     scratch.mkdir(parents=True, exist_ok=True)
     ledger_path = folder / "ledger.json"
@@ -159,6 +160,12 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
         raise ValueError("План сбора расходится с сохранённым манифестом.")
     if event not in {"manual", "schedule", "recovery", "push", "workflow_dispatch"}:
         raise ValueError("Неизвестный тип запуска.")
+    if fallback_for:
+        slot = datetime.fromisoformat(fallback_for)
+        if (event != "workflow_dispatch" or not run_id or retry_day or slot.utcoffset() != timedelta(0)
+                or slot.strftime("%H:%M") not in SCHEDULE_UTC or slot.second or slot.microsecond
+                or slot > datetime.now(timezone.utc)):
+            raise ValueError("Неверный слот резервного сбора.")
     pilot = [first + timedelta(days=i) for i in range(PILOT_DAYS)]
     if any(day >= today or day >= first for day in backfill):
         raise ValueError("Восстановить можно завершённые дни перед началом пилота.")
@@ -183,10 +190,12 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
     if event == "schedule":
         ledger["last_scheduled_utc"] = ledger["last_run_utc"]
         ledger["last_scheduled_run"] = ledger["last_trigger"]
+    if fallback_for:
+        ledger["last_trigger"]["fallback_for"] = slot.isoformat()
     write_json(ledger_path, ledger)
 
     def pilot_accepted():
-        return bool(ledger.get("last_scheduled_utc")) and all(
+        return bool(ledger.get("last_scheduled_utc") or ledger.get("last_fallback_run")) and all(
             ledger["days"].get(day.isoformat(), {}).get("state") == "complete" for day in pilot)
 
     ledger["continuous"] = pilot_accepted()
@@ -268,8 +277,11 @@ def collect(folder, scratch, first, today, *, limit=FILES_PER_RUN, downloader=fe
         write_json(ledger_path, ledger)
         if sent == limit or ledger.get("next_request", 0) - time.time() > INTERVAL_SECONDS:
             break
+    last_complete = max((day for day, entry in ledger["days"].items() if entry["state"] == "complete"), default=None)
+    if fallback_for and (sent or last_complete != ledger.get("last_complete_day")):
+        ledger["last_fallback_run"] = ledger["last_trigger"] | {"run_utc": ledger["last_run_utc"]}
     ledger["continuous"] = pilot_accepted()
-    ledger["last_complete_day"] = max((day for day, entry in ledger["days"].items() if entry["state"] == "complete"), default=None)
+    ledger["last_complete_day"] = last_complete
     write_json(ledger_path, ledger)
     status_file(folder, ledger, pilot, sorted(repairs | {day for day in ongoing if day >= today - timedelta(days=14)}), today)
     return sent
@@ -285,10 +297,11 @@ if __name__ == "__main__":
     parser.add_argument("--event", default="manual")
     parser.add_argument("--run-id", type=int)
     parser.add_argument("--cron")
+    parser.add_argument("--fallback-for")
     parser.add_argument("--retry-day", type=date.fromisoformat)
     parser.add_argument("--limit", type=int, choices=range(FILES_PER_RUN + 1), default=FILES_PER_RUN)
     args = parser.parse_args()
     requests_sent = collect(args.state, args.scratch, args.start, args.as_of or datetime.now(timezone.utc).date(),
                             limit=args.limit, backfill=args.backfill, event=args.event, retry_day=args.retry_day,
-                            run_id=args.run_id, cron=args.cron)
+                            run_id=args.run_id, cron=args.cron, fallback_for=args.fallback_for)
     print(f"GKG: {requests_sent} обращений к файловому архиву, журнал {args.state / 'status.json'}", flush=True)

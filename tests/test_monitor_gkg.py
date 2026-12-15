@@ -18,3 +18,6 @@ class ScheduledCollectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "по расписанию"):
             check(info, now)
         self.assertIn("подтверждён", check(info | {"last_scheduled_utc": "2026-12-14T05:55:00+00:00"}, now))
+        self.assertIn("резервный запуск № 1235", check(info | {"last_fallback_run": {
+            "fallback_for": "2026-12-14T05:29:00+00:00", "run_id": 1235,
+        }}, now))

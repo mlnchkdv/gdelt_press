@@ -10,6 +10,10 @@ on:
         description: 'День UTC со статусом «Есть пропуски», в формате YYYY-MM-DD'
         required: false
         type: string
+      fallback_for:
+        description: 'Слот GitHub Cron в UTC, который проверил резервный планировщик'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -55,12 +59,14 @@ jobs:
         env:
           GKG_SCHEDULE: ${{ github.event.schedule }}
           GKG_RETRY_DAY: ${{ inputs.retry_day }}
+          GKG_FALLBACK_FOR: ${{ inputs.fallback_for }}
         shell: bash
         run: |
           set -euo pipefail
           args=()
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--cron "$GKG_SCHEDULE"); fi
           if [[ -n "$GKG_RETRY_DAY" ]]; then args+=(--retry-day "$GKG_RETRY_DAY"); fi
+          if [[ -n "$GKG_FALLBACK_FOR" ]]; then args+=(--fallback-for "$GKG_FALLBACK_FOR"); fi
           python daily_gkg.py --state "$RUNNER_TEMP/gdelt-collection-state" --scratch "$RUNNER_TEMP/gdelt-gkg-pilot" \
             --start "$PILOT_START" --backfill 2026-12-11 --event "$GITHUB_EVENT_NAME" --run-id "$GITHUB_RUN_ID" "${args[@]}"
       - name: Update collection journal and daily summaries

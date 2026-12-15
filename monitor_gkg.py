@@ -25,6 +25,9 @@ def check(data, now):
         return "Первый плановый запуск ещё не наступил."
     scheduled = data.get("last_scheduled_utc")
     if not scheduled or datetime.fromisoformat(scheduled) < expected:
+        fallback = data.get("last_fallback_run")
+        if fallback and datetime.fromisoformat(fallback["fallback_for"]) == expected:
+            return f"Плановый слот {expected.isoformat()} обработал резервный запуск № {fallback['run_id']}."
         raise ValueError(f"Журнал не подтверждает запуск GKG по расписанию после {expected.isoformat()}.")
     return f"Плановый запуск подтверждён. Последний полный день: {data.get('last_complete_day') or 'ожидается'}."
 

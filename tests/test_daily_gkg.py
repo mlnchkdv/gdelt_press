@@ -87,6 +87,19 @@ class DailyGkgTest(unittest.TestCase):
             self.assertEqual(status["last_scheduled_run"], {"event": "schedule", "run_id": 1234, "cron": "23 15 * * *"})
             self.assertEqual(status["extra_days"][-1]["day"], "2026-12-19")
 
+            ledger.pop("last_scheduled_utc", None)
+            ledger.pop("last_scheduled_run", None)
+            ledger["days"].pop(gap.isoformat())
+            daily_gkg.write_json(ledger_path, ledger)
+            slot = "2026-12-14T15:23:00+00:00"
+            daily_gkg.collect(state, scratch, first, end, limit=1, event="workflow_dispatch", run_id=1235,
+                              fallback_for=slot, downloader=lambda *_: ({"status": "http_error", "http_status": 404}, 0))
+            status = json.loads((state / "status.json").read_bytes())
+            self.assertTrue(status["continuous"])
+            self.assertIsNone(status["last_scheduled_run"])
+            self.assertEqual(status["last_fallback_run"]["fallback_for"], slot)
+            self.assertEqual(status["last_fallback_run"]["run_id"], 1235)
+
     def test_corrupt_archive_does_not_create_coverage_and_closed_day_can_be_reopened(self):
         first = date(2026, 12, 12)
 
