@@ -1,7 +1,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -92,8 +92,10 @@ class DailyGkgTest(unittest.TestCase):
             ledger["days"].pop(gap.isoformat())
             daily_gkg.write_json(ledger_path, ledger)
             slot = "2026-12-14T15:23:00+00:00"
-            daily_gkg.collect(state, scratch, first, end, limit=1, event="workflow_dispatch", run_id=1235,
-                              fallback_for=slot, downloader=lambda *_: ({"status": "http_error", "http_status": 404}, 0))
+            with patch.object(daily_gkg, "datetime", wraps=datetime) as clock:
+                clock.now.return_value = datetime.fromisoformat("2026-12-20T16:08:00+00:00")
+                daily_gkg.collect(state, scratch, first, end, limit=1, event="workflow_dispatch", run_id=1235,
+                                  fallback_for=slot, downloader=lambda *_: ({"status": "http_error", "http_status": 404}, 0))
             status = json.loads((state / "status.json").read_bytes())
             self.assertTrue(status["continuous"])
             self.assertIsNone(status["last_scheduled_run"])
