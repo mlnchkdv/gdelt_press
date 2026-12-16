@@ -16,7 +16,7 @@ $triggers = foreach ($time in @('06:14:00', '16:08:00')) {
 }
 
 $action = New-ScheduledTaskAction -Execute $pythonWindowless -Argument ('"{0}" --log "{1}"' -f $script, $log) -WorkingDirectory $repo
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew `
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -MultipleInstances IgnoreNew `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
