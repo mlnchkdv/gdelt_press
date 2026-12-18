@@ -3,26 +3,26 @@
   "source": "GDELT GKG 2.1",
   "from": "2026-12-12",
   "to": "2026-12-18",
-  "last_run_utc": "2026-12-17T19:48:21+00:00",
+  "last_run_utc": "2026-12-18T11:32:17+00:00",
   "first_run_utc": "2026-12-13T16:54:51+00:00",
-  "last_scheduled_utc": "2026-12-17T19:48:21+00:00",
-  "last_complete_day": "2026-12-16",
+  "last_scheduled_utc": "2026-12-18T11:32:17+00:00",
+  "last_complete_day": "2026-12-17",
   "schedule_utc": [
     "05:29",
     "15:23"
   ],
   "last_trigger": {
     "event": "schedule",
-    "run_id": 50142409108,
-    "cron": "23 15 * * *"
+    "run_id": 50286401740,
+    "cron": "29 5 * * *"
   },
   "last_scheduled_run": {
     "event": "schedule",
-    "run_id": 50142409108,
-    "cron": "23 15 * * *"
+    "run_id": 50286401740,
+    "cron": "29 5 * * *"
   },
   "last_fallback_run": null,
-  "completed_days": 5,
+  "completed_days": 6,
   "pilot_finished": false,
   "continuous": false,
   "expected_pairs": 8,
@@ -127,29 +127,21 @@
     },
     {
       "day": "2026-12-17",
-      "state": "planned",
-      "files": 0,
-      "pairs": 0,
-      "summary": null,
-      "csv": null,
-      "missing_files": [
-        "20261217021500.gkg.csv.zip",
-        "20261217021500.translation.gkg.csv.zip",
-        "20261217034500.gkg.csv.zip",
-        "20261217034500.translation.gkg.csv.zip",
-        "20261217064500.gkg.csv.zip",
-        "20261217064500.translation.gkg.csv.zip",
-        "20261217100000.gkg.csv.zip",
-        "20261217100000.translation.gkg.csv.zip",
-        "20261217140000.gkg.csv.zip",
-        "20261217140000.translation.gkg.csv.zip",
-        "20261217164500.gkg.csv.zip",
-        "20261217164500.translation.gkg.csv.zip",
-        "20261217203000.gkg.csv.zip",
-        "20261217203000.translation.gkg.csv.zip",
-        "20261217204500.gkg.csv.zip",
-        "20261217204500.translation.gkg.csv.zip"
-      ],
+      "state": "complete",
+      "files": 16,
+      "pairs": 8,
+      "summary": {
+        "pairs": 8,
+        "candidates": 16,
+        "cis9_candidates": 2,
+        "baseline": 27771,
+        "cis9_baseline": 420
+      },
+      "csv": {
+        "name": "2026-12-17-a7b33e6f0018.csv",
+        "sha256": "a7b33e6f0018a1c095883f3b4cfa1c50c770827256e90fd09f2650d79761f5c3"
+      },
+      "missing_files": [],
       "last_attempts": {}
     },
     {
