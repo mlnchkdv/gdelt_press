@@ -3,23 +3,23 @@
   "source": "GDELT GKG 2.1",
   "from": "2026-12-12",
   "to": "2026-12-18",
-  "last_run_utc": "2026-12-22T20:54:08+00:00",
+  "last_run_utc": "2026-12-23T12:35:50+00:00",
   "first_run_utc": "2026-12-13T16:54:51+00:00",
-  "last_scheduled_utc": "2026-12-22T20:54:08+00:00",
-  "last_complete_day": "2026-12-21",
+  "last_scheduled_utc": "2026-12-23T12:35:50+00:00",
+  "last_complete_day": "2026-12-22",
   "schedule_utc": [
     "05:29",
     "15:23"
   ],
   "last_trigger": {
     "event": "schedule",
-    "run_id": 51167194097,
-    "cron": "23 15 * * *"
+    "run_id": 51333610089,
+    "cron": "29 5 * * *"
   },
   "last_scheduled_run": {
     "event": "schedule",
-    "run_id": 51167194097,
-    "cron": "23 15 * * *"
+    "run_id": 51333610089,
+    "cron": "29 5 * * *"
   },
   "last_fallback_run": null,
   "completed_days": 7,
@@ -237,6 +237,25 @@
       "csv": {
         "name": "2026-12-21-d153e0650f7b.csv",
         "sha256": "d153e0650f7bf9b4e6044f0095c0b263fb21cf38c87fa58419b3b8987ee1f758"
+      },
+      "missing_files": [],
+      "last_attempts": {}
+    },
+    {
+      "day": "2026-12-22",
+      "state": "complete",
+      "files": 16,
+      "pairs": 8,
+      "summary": {
+        "pairs": 8,
+        "candidates": 31,
+        "cis9_candidates": 1,
+        "baseline": 26340,
+        "cis9_baseline": 445
+      },
+      "csv": {
+        "name": "2026-12-22-6a20be94b342.csv",
+        "sha256": "6a20be94b3429d266e2159dd65a5e0e442be9f3d625ffd2ed8382d574e5a637e"
       },
       "missing_files": [],
       "last_attempts": {}
