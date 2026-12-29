@@ -2541,27 +2541,176 @@
           "checked_utc": "2026-12-28T14:23:28+00:00"
         }
       }
+    },
+    "2026-12-28": {
+      "state": "complete",
+      "files": {
+        "20261228053000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "54eaee20ad1e1d3bae2aa647aaccb35c7d05a86cc1fb96be875dbc55f53b2b9f",
+          "bytes": 1975670,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228053000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:14:36+00:00"
+        },
+        "20261228053000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "66c51ebe1e2da5354ea0bb1e950a6ccbc684f306e7d697f7110d226edbcb1279",
+          "bytes": 5632325,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228053000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:14:51+00:00"
+        },
+        "20261228030000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "7db0ae13cfc63a6d126ea3de6d49eb3561bba6d4d0e8332bb5ea2ea8f1383e3f",
+          "bytes": 1834705,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228030000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:15:06+00:00"
+        },
+        "20261228030000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "db687678262735b7bc26a0e2e80dbcf2be0fcf6099a78f8e0f8a3d407df3bc09",
+          "bytes": 3672530,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228030000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:15:21+00:00"
+        },
+        "20261228091500.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "2fd7901a42390e61b81552eecc7788bbde5a575640c13a4ed558cab049e97cd7",
+          "bytes": 2445791,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228091500.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:15:36+00:00"
+        },
+        "20261228091500.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "4af03bd744d19e2083376f8493030602169c6541f26dbe2048bfa63f7e217a88",
+          "bytes": 10317058,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228091500.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:15:51+00:00"
+        },
+        "20261228090000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "5fd77b2d21b5dd6421bb7d703ce06f7c79ebdcaa635d7ea698e861f3a49add3d",
+          "bytes": 3058335,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228090000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:16:06+00:00"
+        },
+        "20261228090000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "2739a7c489a5f3463dc8c8b9cb919471807c000837c501aea0fe55fb08a296b0",
+          "bytes": 9045928,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228090000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:16:21+00:00"
+        },
+        "20261228130000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "26fbd9c72dc8343f0cc1bf8178ef96eb8e550cab7d766ba58beaff025f0715b3",
+          "bytes": 4013907,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228130000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:16:36+00:00"
+        },
+        "20261228130000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "55b636d3db330c772414bf0784e8082599e59e95c3853a9a1243fd86ed7e0b9f",
+          "bytes": 11109125,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228130000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:16:51+00:00"
+        },
+        "20261228173000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "41fe8f49ae81a9fd93298b3d9d570d67558c949723c98411d21a12f93e5b956b",
+          "bytes": 5282000,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228173000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:17:06+00:00"
+        },
+        "20261228173000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c95c0e5f7fae1cfc09585310936dff6c208829dc99544b85a7c3844f170e1f6b",
+          "bytes": 9050579,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228173000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:17:21+00:00"
+        },
+        "20261228180000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "805507b6f2ee307c788ea1155f9c89592e4241aa00d7a67b435fac562983d96b",
+          "bytes": 5415969,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228180000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:17:36+00:00"
+        },
+        "20261228180000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "5436bd50989e080ccb87eb424f3b8cd7774bd046a14284feccdac6beabb39e1d",
+          "bytes": 9116901,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228180000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:17:51+00:00"
+        },
+        "20261228213000.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "4671615b6dbda25e5ea60ce216f6c379bae965cf4f38c0cd544712453b7f538b",
+          "bytes": 5217737,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228213000.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:18:06+00:00"
+        },
+        "20261228213000.translation.gkg.csv.zip": {
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "b53e2562c7f39b652881d3fe9ac85b27c962d2a77f5bccba1f531ed66b581bf9",
+          "bytes": 6774325,
+          "misses": 0,
+          "url": "https://data.gdeltproject.org/gdeltv2/20261228213000.translation.gkg.csv.zip",
+          "checked_utc": "2026-12-29T00:18:21+00:00"
+        }
+      }
     }
   },
-  "last_run_utc": "2026-12-28T14:44:16+00:00",
-  "next_request": 1798467823.3157651,
+  "last_run_utc": "2026-12-29T00:14:36+00:00",
+  "next_request": 1798503516.6492705,
   "backfill": [
     "2026-12-11"
   ],
   "continuous": true,
-  "last_complete_day": "2026-12-27",
+  "last_complete_day": "2026-12-28",
   "reopened_days": [],
   "first_run_utc": "2026-12-13T16:54:51+00:00",
   "last_trigger": {
     "event": "schedule",
-    "run_id": 52318084878,
-    "cron": "29 5 * * *"
+    "run_id": 52415090210,
+    "cron": "23 15 * * *"
   },
-  "last_scheduled_utc": "2026-12-28T14:44:16+00:00",
+  "last_scheduled_utc": "2026-12-29T00:14:36+00:00",
   "last_scheduled_run": {
     "event": "schedule",
-    "run_id": 52318084878,
-    "cron": "29 5 * * *"
+    "run_id": 52415090210,
+    "cron": "23 15 * * *"
   },
   "last_fallback_run": {
     "event": "workflow_dispatch",
