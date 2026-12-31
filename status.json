@@ -3,9 +3,9 @@
   "source": "GDELT GKG 2.1",
   "from": "2026-12-12",
   "to": "2026-12-18",
-  "last_run_utc": "2026-12-31T13:23:25+00:00",
+  "last_run_utc": "2026-12-31T21:28:05+00:00",
   "first_run_utc": "2026-12-13T16:54:51+00:00",
-  "last_scheduled_utc": "2026-12-31T13:23:25+00:00",
+  "last_scheduled_utc": "2026-12-31T21:28:05+00:00",
   "last_complete_day": "2026-12-30",
   "schedule_utc": [
     "05:29",
@@ -13,13 +13,13 @@
   ],
   "last_trigger": {
     "event": "schedule",
-    "run_id": 52972366931,
-    "cron": "29 5 * * *"
+    "run_id": 53041048891,
+    "cron": "23 15 * * *"
   },
   "last_scheduled_run": {
     "event": "schedule",
-    "run_id": 52972366931,
-    "cron": "29 5 * * *"
+    "run_id": 53041048891,
+    "cron": "23 15 * * *"
   },
   "last_fallback_run": {
     "event": "workflow_dispatch",
